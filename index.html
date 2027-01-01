@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Toxic trait test</title>
-<meta name="description" content="Answer a few texts, resist a button, confess. Find out your toxic trait in about two minutes.">
-<meta property="og:title" content="What's your toxic trait?"><meta property="og:description" content="Answer a few texts, resist a button, confess. The bottle will judge you."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Your ex, your friends, your 3 a.m. thoughts. Find out your toxic trait in about two minutes.">
+<meta property="og:title" content="What's your toxic trait?"><meta property="og:description" content="Your ex, your friends, your 3 a.m. thoughts. The bottle already knows."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://mytoxictrait.github.io/"><meta property="og:image" content="https://mytoxictrait.github.io/thumb.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lalezar&family=Rubik:wght@500;700&display=swap">
 <style>
@@ -41,17 +41,18 @@ svg{display:block;width:100%;overflow:visible}
 #opts #red{justify-self:center;width:190px;height:190px;border-radius:50%;background:#f0304a;color:#fff;text-align:center;font-size:22px;box-shadow:0 14px 0 var(--ink);margin:10px 0 22px}#opts #red:active{transform:translateY(12px);box-shadow:0 2px 0 var(--ink)}
 .bar{height:12px;border-radius:6px;background:#2a123030;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);animation:run linear forwards}@keyframes run{from{width:100%}to{width:0}}
 #opts .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}#opts .duo button{text-align:center;min-height:84px;font-size:21px}
-#evbox{background:var(--ink);color:var(--cream);border-radius:28px;padding:clamp(22px,4vw,36px)}#ev{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 36px}#ev b{display:block;font-size:20px;line-height:1.3;margin-top:4px}
+#sweet,#truth{font-size:20px}#evbox{background:var(--ink);color:var(--cream);border-radius:28px;padding:clamp(22px,4vw,36px)}#ev{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 36px}#ev b{display:block;font-size:20px;line-height:1.3;margin-top:4px}
 #end:not([hidden]) #endpot svg{animation:shake .9s}#end:not([hidden]) #name{animation:pop .5s .5s backwards}@keyframes shake{20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}@keyframes pop{from{transform:scale(.6);opacity:0}}
 .layer{transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
 #end h1{font-size:clamp(46px,8vw,84px)}#para{font-size:clamp(19px,2.2vw,22px);line-height:1.5}
 #end h2,#board h2{font-size:25px;margin-bottom:6px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;background:var(--cream);border-radius:28px;padding:clamp(22px,4vw,36px)}
 .wide{grid-column:1/-1}#mix{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px}#mix li{display:flex;gap:10px;align-items:center}#mix i{flex:none;width:22px;height:22px;border-radius:50%}#mix b{margin-inline-start:auto;flex:none}
-#board{justify-items:center;text-align:center}#board .row{justify-content:center}#board h1{font-size:44px}
-#pic{width:min(100%,380px);border-radius:22px;-webkit-touch-callout:default}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#board{justify-items:center;text-align:center;gap:16px}#board .row{justify-content:center}
+#pic{max-width:100%;width:auto;height:min(676px,calc(100svh - 190px));border-radius:22px;-webkit-touch-callout:default}
 .small{font-size:16px}
-@media(max-width:720px){.two,#play .two{grid-template-columns:minmax(0,1fr)}.pot svg{max-height:38vh}#side{order:-1;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:20px}#side .pot{order:-1}#play .pot svg{max-height:118px}#say::after{bottom:auto;top:calc(50% - 12px);left:-12px;border:12px solid transparent;border-left:0;border-right-color:var(--cream)}[dir=rtl] #say::after{left:auto;right:-12px;border:12px solid transparent;border-right:0;border-left-color:var(--cream)}#play h2{min-height:0}#play{gap:8px;padding-top:12px}.facts{grid-template-columns:minmax(0,1fr)}#end .pot{order:-1}}
+@media(max-width:720px){.two,#play .two{grid-template-columns:minmax(0,1fr)}.pot svg{max-height:38vh}#side{order:-1;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:20px}#side .pot{order:-1}#play .pot svg{max-height:118px}#say::after{bottom:auto;top:calc(50% - 12px);left:-12px;border:12px solid transparent;border-left:0;border-right-color:var(--cream)}[dir=rtl] #say::after{left:auto;right:-12px;border:12px solid transparent;border-right:0;border-left-color:var(--cream)}#play h2{min-height:0}#play{gap:8px;padding-top:12px}.facts{grid-template-columns:minmax(0,1fr)}#end .pot{order:-1}
+#end .act,#board .act{position:fixed;inset:auto 0 0;z-index:2;flex-wrap:nowrap;padding:12px 18px max(14px,env(safe-area-inset-bottom));background:var(--bg);border-top:3px solid var(--ink);transition:background .5s}.act button{flex:1 1 auto;padding:12px 10px}.act .go{flex-grow:3}.act:not(:has(button:not([hidden]))){display:none}#end,#board{padding-bottom:112px}#board{align-content:start;padding-top:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}*:not(.bar i){animation:none!important}}
 </style></head><body>
 <main id="home"><div class="two"><div class="copy">
@@ -63,14 +64,17 @@ svg{display:block;width:100%;overflow:visible}
 <main id="play" hidden><div class="top"><span id="count"></span><button id="undo" data-t="undo"></button></div>
   <div class="two"><div><h2 id="q" tabindex="-1"></h2><div id="opts"></div></div><div id="side"><p id="say" aria-live="polite"></p><div class="pot" id="pot"></div></div></div></main>
 <main id="end" hidden><div class="two"><div class="copy"><p data-t="yours"></p><h1 id="name"></h1><p id="para"></p>
-  <div class="row"><button class="go" id="share" data-t="share"></button><button id="again" data-t="again"></button></div></div><div class="pot" id="endpot"></div></div>
+  <div class="row act"><button class="go" id="share" data-t="share"></button><button id="again" data-t="again"></button></div></div><div class="pot" id="endpot"></div></div>
+  <div class="facts"><div><h2 data-t="want"></h2><p id="sweet"></p></div><div><h2 data-t="dont"></h2><p id="truth"></p></div></div>
   <div id="evbox"><h2 data-t="ev"></h2><ol id="ev"></ol></div>
-  <div class="facts"><div><h2 data-t="best"></h2><p><b id="bestn"></b></p><p id="bestw"></p></div><div><h2 data-t="worst"></h2><p><b id="worstn"></b></p><p id="worstw"></p></div><div><h2 data-t="anti"></h2><p id="anti"></p></div><div><h2 data-t="good"></h2><p id="good"></p></div><div class="wide"><h2 data-t="mix"></h2><ul id="mix"></ul></div></div></main>
-<main id="board" hidden><h1 data-t="board"></h1><div class="row"><button id="story" data-t="story"></button><button id="post" data-t="post"></button></div>
-  <img id="pic" alt=""><p data-t="hint"></p><div class="row"><button class="go" id="send" hidden></button><button id="save" data-t="save"></button><button id="copy" data-t="copy"></button><button id="back" data-t="back"></button></div></main>
-<script src="data.js"></script>
-<script src="more.js"></script>
-<script src="questions.js"></script>
+  <div class="facts"><div><h2 data-t="best"></h2><p><b id="bestn"></b></p><p id="bestw"></p></div><div><h2 data-t="worst"></h2><p><b id="worstn"></b></p><p id="worstw"></p></div><div class="wide"><h2 data-t="anti"></h2><p id="anti"></p></div><div class="wide"><h2 data-t="mix"></h2><ul id="mix"></ul></div></div></main>
+<main id="board" hidden><h1 class="sr" data-t="board"></h1><div class="row"><button id="story" data-t="story"></button><button id="post" data-t="post"></button></div>
+  <img id="pic" alt=""><div class="row act"><button class="go" id="send" hidden></button><button id="save" data-t="save"></button></div>
+  <div class="row"><button id="copy" data-t="copy"></button><button id="back" data-t="back"></button></div><p class="small" data-t="hint"></p></main>
+<script src="data.js?v=da727d3b"></script>
+<script src="more.js?v=45f29c28"></script>
+<script src="questions.js?v=4e24df8f"></script>
+<script src="results.js?v=7160051d"></script>
 <script>{
 const $=i=>document.getElementById(i),KEY='toxic-trait-1',SITE=location.origin+location.pathname,KEYS=Object.keys(COLOR),INK='#2a1230';
 const DISP='"Bagel Fat One",Lalezar,sans-serif',BODY='Rubik,system-ui,sans-serif';
@@ -79,7 +83,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const L=()=>['en','fr','ar'].indexOf(S.lang)+1;
-const show=(id,bg)=>{for(const p of['home','play','end','board'])$(p).hidden=p!==id;document.body.style.background=bg;scrollTo(0,0)};
+const show=(id,bg)=>{for(const p of['home','play','end','board'])$(p).hidden=p!==id;document.body.style.setProperty('--bg',bg);scrollTo(0,0)};
 
 // The bottle. Every answer is one layer; the face belongs to the winning trait.
 const eye=(x,r=13)=>`<circle cx="${x}" cy="262" r="${r}" fill="${INK}"/><circle cx="${x+4}" cy="257" r="${r/3}" fill="#fff"/>`,ln=(d,w=8)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -135,22 +139,23 @@ function finish(){
 }
 // an answer given earlier, as [question, answer] in the current language
 const proof=([t,x,o,n])=>{const l=S.lang;return t==='q'?[ALL[x][L()][0],ALL[x][L()][o+1].replace('*','')]:t==='s'?[SLIDES[x||0][l][0],clock(SLIDES[x||0],o)]:t==='b'?[BUTTONS[x||0][l][0],BUTTONS[x||0][l][3+'pamr'.indexOf(S.result.top)]]:[T.yes,CONF[l][x][n||0]]};
-const para=()=>{const{top,mix}=S.result,t=TRAITS[S.lang][top];return t[1]+' '+t[2]+(mix[1]?' '+TWIST[S.lang][mix[1][0]]:'')};
+// the result: one trait when it leads by 2 or more, otherwise the two strongest together
+const res=()=>{const[a,b]=S.result.mix;return RES[S.lang][!b||a[1]-b[1]>1?a[0]:[a[0],b[0]].sort().join('')]},para=()=>res()[1]+' '+res()[2];
 const layers=()=>S.result.mix.flatMap(([k,n])=>Array(n).fill(k)),pct=n=>Math.round(n/S.result.mix.reduce((a,m)=>a+m[1],0)*100)+'%';
 function end(){
-  const k=S.result.top,t=TRAITS[S.lang][k];show('end',COLOR[k]);$('name').textContent=t[0];$('para').textContent=para();const ev=S.result.ev||[];$('evbox').hidden=!ev.length;$('ev').innerHTML=ev.slice(0,3).map(proof).map(([q,a])=>`<li>${esc(q)}<b>${esc(a)}</b></li>`).join('');['best','worst'].forEach((w,i)=>{$(w+'n').textContent=TRAITS[S.lang][PAIR[k][i]][0];$(w+'w').textContent=WHY[S.lang][k][i]});$('anti').textContent=t[3];$('good').textContent=t[4];
+  const k=S.result.top,t=TRAITS[S.lang][k];show('end',COLOR[k]);const R=res();$('name').textContent=R[0];$('para').textContent=R[1];$('truth').textContent=R[2];$('sweet').textContent=R[3];const ev=S.result.ev||[];$('evbox').hidden=!ev.length;$('ev').innerHTML=ev.slice(0,3).map(proof).map(([q,a])=>`<li>${esc(q)}<b>${esc(a)}</b></li>`).join('');['best','worst'].forEach((w,i)=>{$(w+'n').textContent=TRAITS[S.lang][PAIR[k][i]][0];$(w+'w').textContent=WHY[S.lang][k][i]});$('anti').textContent=t[3];
   $('endpot').innerHTML=bottle(layers(),k);$('mix').innerHTML=S.result.mix.map(([k,n])=>`<li><i style="background:${COLOR[k]}"></i>${esc(TRAITS[S.lang][k][0])}<b>${pct(n)}</b></li>`).join('');
 }
-const cap=()=>T.cap(TRAITS[S.lang][S.result.top][0],TRAITS[S.lang][PAIR[S.result.top][1]][0]);
+const cap=()=>T.cap(res()[0],TRAITS[S.lang][PAIR[S.result.top][1]][0]);
 let blob=null,turn=0;
 async function board(size){
-  const me=++turn,big=size==='story',k=S.result.top,t=TRAITS[S.lang][k],W=1080,H=big?1920:1350;
+  const me=++turn,big=size==='story',k=S.result.top,W=1080,H=big?1920:1350;
   show('board',COLOR[k]);$('story').setAttribute('aria-pressed',big);$('post').setAttribute('aria-pressed',!big);$('copy').textContent=T.copy;$('send').textContent=SEND[S.lang];blob=null;
   try{await Promise.all([document.fonts.load('80px "Bagel Fat One"'),document.fonts.load('80px Lalezar','سم'),document.fonts.load('700 40px Rubik','aس')])}catch{}
   const c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;x.fillStyle=COLOR[k];x.fillRect(0,0,W,H);x.textAlign='center';x.direction=S.lang==='ar'?'rtl':'ltr';
   const wrap=(s,px,f,w,max)=>{let lines;for(;;px-=3){x.font=f===DISP?`${px}px ${f}`:`700 ${px}px ${f}`;lines=[''];for(const word of s.split(' ')){const a=(lines.at(-1)+' '+word).trim();if(x.measureText(a).width>w&&lines.at(-1))lines.push(word);else lines[lines.length-1]=a}if((lines.length<=max&&lines.every(l=>x.measureText(l).width<=w))||px<24)return{lines,px}}};
   const put=(s,px,f,y,w,max,col=INK)=>{const r=wrap(s,px,f,w,max),lh=f===DISP?1.08:1.32;x.fillStyle=col;r.lines.forEach((l,i)=>x.fillText(l,W/2,y+r.px*.82+i*r.px*lh));return y+r.lines.length*r.px*lh};
-  let y=big?120:60;y=put(T.mine,big?46:38,BODY,y,940,1)+(big?18:8);y=put(t[0],big?150:112,DISP,y,960,2)+(big?34:18)+(S.lang==='ar'?(big?44:36):0);y=put(para(),big?40:31,BODY,y,big?920:960,big?6:5)+(big?44:20);
+  let y=big?120:60;y=put(T.mine,big?46:38,BODY,y,940,1)+(big?18:8);y=put(res()[0],big?150:112,DISP,y,960,2)+(big?34:18)+(S.lang==='ar'?(big?44:36):0);y=put(para(),big?40:31,BODY,y,big?920:960,big?6:5)+(big?44:20);
   // dark footer with the mix and the dare
   const fh=big?430:300,fy=H-fh;x.fillStyle=INK;x.fillRect(0,fy,W,fh);
   const im=new Image,bh=fy-y-(big?60:24),bw=bh*300/420;const tmp=document.createElement('div');tmp.innerHTML=bottle(layers(),k);const sv=tmp.firstChild;sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('width',bw);sv.setAttribute('height',bh);
@@ -168,7 +173,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(`${cap()} ${
 const SEND={en:'Share',fr:'Partager',ar:'مشاركة'},file=()=>new File([blob],'toxic-trait.png',{type:'image/png'});
 $('save').onclick=()=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='toxic-trait.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
 $('send').hidden=!navigator.share;$('send').onclick=async()=>{if(!blob)return;const text=cap()+' '+SITE,f=file();try{await navigator.share(navigator.canShare?.({files:[f]})?{files:[f],text}:{text})}catch{}};
-function boot(d){let o=d?.lang?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&typeof o==='object'){S={...S,...o};if(!S.run?.steps)S.run=null}   // runs from the first version had another shape
+function boot(d){let o=d?.lang?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&typeof o==='object'){S={...S,...o};if(o.v!==2){S.seen={};S.run=null;if(S.result)S.result.ev=[]}}S.v=2;   // v2: new questions, so old positions mean nothing
   const n=(navigator.language||'en').slice(0,2);setLang(UI[S.lang]?S.lang:UI[n]?n:'en');S.run?draw():home()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script></body></html>

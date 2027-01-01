@@ -1,317 +1,433 @@
-// Extra questions. To add one: "@" + the traits of the four answers ("chat" = a text you reply to), then one line per language:
+// All the questions. To add one: "@" + the traits of the four answers ("chat" = a text you reply to), then one line per language:
 // question | answer 1 | answer 2 | answer 3 | answer 4.   "*" at the start of an answer means "no reply".
 // Add new ones at the END of the list: saved results point at a question by its position.
 const PACK=`
 @gomc
-You're invited to a wedding.|I say yes. They'll see an empty chair|I need six weeks to choose the card|I'm wearing white. It's "cream"|I've sent the planner some notes
-On t'invite à un mariage.|Je dis oui. Ma chaise restera vide|Il me faut six semaines pour choisir la carte|Je viens en blanc. C'est « crème »|J'ai envoyé quelques remarques à l'organisation
-دعوة إلى حفل زفاف.|أوافق، وسيبقى الكرسي فارغا|أحتاج ستة أسابيع لاختيار البطاقة|سألبس الأبيض. اسمه «كريمي»|أرسلت ملاحظاتي إلى منظم الحفل
+You like someone. They finally text first.|I leave it there until I'm in the right mood|I send it to two friends to decode it|I had a feeling they would|I reply with a day, a time and a place
+Ton crush t'écrit enfin en premier.|Je laisse le message là, j'attends d'avoir l'énergie|Je l'envoie à deux potes pour analyse|Je savais que ça viendrait|Je réponds avec un jour, une heure et un lieu
+شخص يعجبك يراسلك أولا، أخيرا.|أترك الرسالة حتى يتحسن مزاجي|أرسلها إلى صديقين لتحليلها|كنت أعرف أن هذا سيحدث|أرد باليوم والساعة والمكان
 @gomc
-Someone says "I have a crush on you".|I move to another city|"On me? Are you sure? Why?"|"Get in line"|"Let's review this in three months"
-On te dit « tu me plais ».|Je change de ville|« Moi ? C'est sûr ? Pourquoi ? »|« Prends un ticket »|« On fait le point dans trois mois »
-شخص يقول لك: «أنا معجب بك».|أنتقل إلى مدينة أخرى|«أنا؟ متأكد؟ لماذا؟»|«الدور طويل»|«نراجع الموضوع بعد ثلاثة أشهر»
+Your best friend says "you've changed".|I go quiet for a few weeks|I scroll up our old chats to find when|Yes. People keep telling me|I ask for three examples
+Ta personne préférée te dit « tu as changé ».|Je disparais un peu pendant quelques semaines|Je remonte nos messages pour trouver quand|Oui, on me le dit souvent|Je demande trois exemples
+أقرب صديق لك يقول: «لقد تغيرت».|أبتعد بهدوء لبضعة أسابيع|أعود إلى رسائلنا القديمة لأعرف متى|نعم، الجميع يقول لي ذلك|أطلب منه ثلاثة أمثلة
 @gomc
-You have a hairdresser appointment.|I don't go. Cancelling means calling|I bring 40 photos and a plan B|The whole salon knows my life story|I hold the mirror and give directions
-Tu as rendez-vous chez le coiffeur.|Je n'y vais pas. Annuler, c'est téléphoner|J'apporte 40 photos et un plan B|Tout le salon connaît ma vie|Je tiens le miroir et je dirige
-عندك موعد عند الحلاق.|لا أذهب، فالإلغاء يحتاج مكالمة|أحضر 40 صورة وخطة بديلة|كل الصالون يعرف قصة حياتي|أمسك المرآة وأعطي التعليمات
+You cry in front of someone for the first time.|I avoid them for a while after that|I say sorry, then regret saying sorry|Part of me wonders how I look right now|I give myself two minutes, then it's over
+Tu pleures devant quelqu'un pour la première fois.|J'évite cette personne pendant un moment|Je dis pardon, puis je regrette d'avoir dit pardon|Je me demande un peu à quoi je ressemble|Je m'accorde deux minutes, et c'est fini
+تبكي أمام شخص لأول مرة.|أتجنبه لفترة بعد ذلك|أعتذر، ثم أندم لأنني اعتذرت|أتساءل قليلا كيف يبدو شكلي الآن|أعطي نفسي دقيقتين ثم أتوقف
 @gomc
-It's your first day somewhere new.|Nobody learns my name. Success|I practise saying "hi" in the lift|I introduce myself for nine minutes|By noon I've reorganised the cupboards
-C'est ton premier jour dans un nouvel endroit.|Personne ne retient mon nom. Victoire|Je répète « bonjour » dans l'ascenseur|Je me présente pendant neuf minutes|À midi, j'ai déjà rangé les placards
-أول يوم لك في مكان جديد.|لا أحد يحفظ اسمي. نجاح|أتدرب على «مرحبا» في المصعد|أقدم نفسي لمدة تسع دقائق|عند الظهر أكون قد رتبت الخزائن
+A relationship starts to get serious.|Suddenly I need a lot of space|I look for the first sign of the end|I imagine how we'll tell our story|I ask where this is going, and by when
+Une relation devient sérieuse.|D'un coup, j'ai besoin de beaucoup d'espace|Je cherche le premier signe de la fin|J'imagine comment on racontera notre histoire|Je demande où on va, et pour quand
+علاقتك بشخص ما أصبحت جدية.|فجأة أحتاج إلى مساحة كبيرة|أبحث عن أول علامة على النهاية|أتخيل كيف سنروي قصتنا|أسأل إلى أين نتجه، ومتى نصل
 @gomc
-The lift stops between two floors.|Finally, no signal|My goodbye note is already written|I film it. This is my moment|I give everyone a job
-L'ascenseur s'arrête entre deux étages.|Enfin, plus de réseau|Ma lettre d'adieu est déjà écrite|Je filme. C'est mon moment|Je donne un rôle à chaque personne
-توقف المصعد بين طابقين.|أخيرا، لا توجد شبكة|رسالة الوداع مكتوبة بالفعل|أصور. هذه لحظتي|أوزع المهام على الجميع
+You're having a really bad week.|Nobody knows. I just reply less|I tell one person, then feel I said too much|I post a sad song and see who asks|I clean everything at midnight
+Tu passes une très mauvaise semaine.|Personne ne le sait. Je réponds juste moins|J'en parle une fois, puis je trouve que c'était trop|Je poste une chanson triste et j'attends|Je fais le grand ménage à minuit
+تمر بأسبوع سيئ جدا.|لا أحد يعرف، فقط يقل ردي|أخبر شخصا واحدا ثم أشعر أنني بالغت|أنشر أغنية حزينة وأرى من سيسأل|أنظف البيت كله عند منتصف الليل
 @gomc
-A stranger sits next to you on the bus.|Headphones in. I don't exist|Do I smell? Is it my bag?|They must have recognised me|I explain where their bag should go
-Quelqu'un s'assoit à côté de toi dans le bus.|Écouteurs. Je n'existe pas|Je sens mauvais ? C'est mon sac ?|Je dois avoir un visage de star|J'explique où il faut mettre son sac
-شخص غريب يجلس بجانبك في الحافلة.|السماعات في أذني، ولا وجود لي|هل رائحتي سيئة؟ أم هي حقيبتي؟|لا بد أنه عرفني|أشرح له أين يضع حقيبته
+Your friends are out together. Nobody told you.|Honestly? A bit relieved|I try to remember what I did wrong|It can't have been the same without me|I'd have picked a better place
+Tes potes sont de sortie. On ne t'a rien dit.|Franchement ? Un petit soulagement|J'essaie de me rappeler ce que j'ai fait de mal|Sans moi, ça ne devait pas être pareil|J'aurais choisi un meilleur endroit
+أصدقاؤك خرجوا معا ولم يخبرك أحد.|بصراحة؟ ارتحت قليلا|أحاول أن أتذكر ماذا فعلت|لا بد أن السهرة ناقصة بدوني|كنت سأختار مكانا أفضل
+@gomc
+Your mum asks "so, is there someone?"|I suddenly need a glass of water|Who told her? What does she know?|I tell it in episodes. She's hooked|I give her the approved version
+Ta mère demande « alors, il y a quelqu'un ? »|D'un coup, j'ai besoin d'un verre d'eau|Qui lui a dit ? Elle sait quoi ?|Je raconte par épisodes. Elle adore|Je lui donne la version autorisée
+أمك تسأل: «هل هناك شخص في حياتك؟»|فجأة أحتاج إلى كأس ماء|من أخبرها؟ وماذا تعرف؟|أحكيها على حلقات، وهي متشوقة|أعطيها النسخة المسموح بها
+@gomc
+Someone says "I love you" before you do.|I say "aw" and change the subject|I ask if they're sure|I'll always remember how I looked that day|It's a bit early. But fine
+On te dit « je t'aime » en premier.|Je dis « oh » et je change de sujet|Je demande si c'est sûr|Je me souviendrai de ma tenue ce jour-là|C'est un peu tôt. Mais d'accord
+شخص يقول لك «أحبك» قبل أن تقولها أنت.|أبتسم وأغير الموضوع|أسأل إن كان متأكدا|سأتذكر دائما كيف كان شكلي يومها|الوقت مبكر قليلا، لكن لا بأس
 @pral
-The waiter brings the wrong dish.|I eat it and leave a big tip|I never come back. I tell everyone|I read the menu out loud to them|I ordered so late, it's all they had
-On t'apporte le mauvais plat.|Je le mange et je laisse un gros pourboire|Je ne reviens jamais. Et je le raconte|Je lis le menu à voix haute|J'ai commandé si tard qu'il ne restait que ça
-وصلك الطبق الخطأ في المطعم.|آكله وأترك بقشيشا كبيرا|لن أعود أبدا، وسأخبر الجميع|أقرأ لهم القائمة بصوت عال|طلبت بعد فوات الأوان ولم يبق غيره
+Your ex wants to "stay friends".|I say yes. It hurts every time|Sure. I haven't forgotten a single thing|I explain why it really ended|I answer once they've moved on
+Ton ex veut qu'on « reste amis ».|Je dis oui. Ça fait mal à chaque fois|D'accord. Je n'ai rien oublié|J'explique pourquoi ça s'est vraiment fini|Je réponds quand la page est déjà tournée
+الإكس يريد أن «نبقى أصدقاء».|أوافق، ويؤلمني ذلك كل مرة|حسنا، لكنني لم أنس شيئا|أشرح السبب الحقيقي للانفصال|أرد بعد أن تجاوز الأمر
 @pral
-A friend asks to borrow money.|"Sure!" I eat rice for a month|"Like in 2022?"|I explain how a budget works|I send it. Three weeks later
-On veut t'emprunter de l'argent.|« Bien sûr ! » Je mange du riz pendant un mois|« Comme en 2022 ? »|J'explique ce qu'est un budget|Je l'envoie. Trois semaines après
-شخص يطلب منك سلفة.|«أكيد!» ثم آكل الأرز شهرا كاملا|«مثل سلفة 2022؟»|أشرح له معنى الميزانية|أرسلها، بعد ثلاثة أسابيع
+A friend cancels an hour before.|"No worries!" I was dressed and ready|That makes three times this year|I said this would happen. This morning|Perfect. I hadn't started getting ready
+On annule une heure avant.|« Aucun souci ! » J'étais déjà devant la porte|Ça fait trois fois cette année|Je l'avais dit. Ce matin même|Parfait. Je n'avais pas commencé à me préparer
+صديق يلغي الموعد قبل ساعة.|«لا مشكلة!» وكنت جاهزا عند الباب|هذه المرة الثالثة هذا العام|قلت هذا الصباح إن ذلك سيحدث|ممتاز، لم أبدأ في التجهيز بعد
 @pral
-Someone sings the wrong lyrics.|I sing the wrong ones too, to be kind|That's the third time. I keep count|I stop the song to correct them|I join in on the last chorus
-Quelqu'un chante les mauvaises paroles.|Je me trompe aussi, par gentillesse|C'est la troisième fois. Je compte|J'arrête la chanson pour corriger|J'arrive au dernier refrain
-شخص يغني الكلمات الخطأ.|أغني الخطأ معه من باب اللطف|هذه المرة الثالثة. أنا أحسب|أوقف الأغنية لأصحح|أنضم عند آخر مقطع
+Someone you love says something that hurts.|I laugh, so it isn't awkward|I say nothing. I'll bring it up in a year|I explain why it isn't true|It only hits me two days later
+Quelqu'un que tu aimes dit un truc blessant.|Je ris, pour éviter le malaise|Je ne dis rien. J'en reparlerai dans un an|J'explique pourquoi c'est faux|Je m'en rends compte deux jours après
+شخص تحبه يقول لك كلاما جارحا.|أضحك حتى لا يصبح الجو محرجا|لا أقول شيئا، وسأذكره بعد سنة|أشرح لماذا هذا غير صحيح|لا أشعر بالألم إلا بعد يومين
 @pral
-Your neighbour plays loud music.|I compliment the playlist|I keep a diary of dates and times|I slide the rules under the door|I notice when it stops
-Ça met la musique à fond chez les voisins.|Je fais des compliments sur la playlist|Je tiens un carnet avec dates et heures|Je glisse le règlement sous la porte|Je le remarque quand ça s'arrête
-موسيقى عالية عند الجيران.|أمدح ذوقهم في الأغاني|عندي دفتر بالتواريخ والساعات|أدخل قانون العمارة من تحت الباب|ألاحظها عندما تتوقف
+A friend owes you money.|I say "forget it", then check my balance|I know the amount and the exact day|I send the proof before they can argue|I'd forgotten. I owe someone too
+On te doit de l'argent.|Je dis « laisse », puis je regarde mon compte|Je connais la somme et le jour exact|J'envoie la preuve avant toute discussion|J'avais oublié. J'en dois aussi
+صديق عليه دين لك.|أقول «انس الأمر» ثم أتفقد حسابي|أعرف المبلغ واليوم بالضبط|أرسل الدليل قبل أن يبدأ النقاش|نسيت. وأنا أيضا علي دين
 @pral
-Someone jumps the queue.|"Go ahead!" To all four of them|I memorise their face for life|"Actually, the line starts there"|I was late. I'm at the back anyway
-Quelqu'un passe devant toi dans la file.|« Allez-y ! » Aux quatre personnes|Je mémorise son visage à vie|« En fait, la file commence là-bas »|J'étais en retard. Je suis au fond de toute façon
-شخص يتجاوز دورك في الطابور.|«تفضلوا!» للأربعة كلهم|أحفظ وجهه مدى الحياة|«في الحقيقة، الطابور يبدأ هناك»|وصلت بعد الجميع، فمكاني في الآخر أصلا
+Your friend goes back to the ex everyone hates.|"If you're happy, I'm happy." I'm not|They may forgive. I don't|I give it three weeks|Wait, they'd broken up?
+Retour de l'ex que tout le monde déteste.|« L'essentiel, c'est que ça te plaise. » Non|On peut pardonner. Moi, non|Je leur donne trois semaines|Attends, c'était fini ?
+صديقك يعود إلى الإكس الذي يكرهه الجميع.|«المهم سعادتك.» لا أعنيها|قد يسامح هو، أما أنا فلا|أعطيهما ثلاثة أسابيع|لحظة، هل كانا منفصلين؟
 @pral
-You get a present you hate.|I cry with joy. I use it for a year|They'll get the same one back|I show them a better one online|I open it in March
-Tu reçois un cadeau que tu détestes.|Je pleure de joie. Je m'en sers un an|Je leur offrirai le même|Je leur montre un meilleur modèle en ligne|Je l'ouvre en mars
-وصلتك هدية لا تعجبك أبدا.|أبكي من الفرح وأستعملها سنة|ستعود إليهم الهدية نفسها|أريهم هدية أفضل على الإنترنت|أفتحها في مارس
+You learn that a friend talked about you.|I stay nice. Maybe even nicer|I act normal. It will never be normal again|I want the exact words, to correct them|Everyone knew. I'm the last to hear
+Quelqu'un a parlé dans ton dos.|Je reste sympa. Peut-être encore plus|Je fais comme si. Ça ne sera plus jamais pareil|Je veux les mots exacts, pour les corriger|Tout le monde savait. Je l'apprends en dernier
+تكتشف أن صديقا تكلم عنك في غيابك.|أبقى لطيفا، وربما أكثر من قبل|أتصرف بشكل عادي، ولن يعود شيء كما كان|أريد الكلمات بالحرف لأصححها|الجميع كان يعرف، وأنا آخر من علم
+@pral
+Your family compares you to a cousin.|I agree, then try twice as hard|I remember the first time they did it|I know things about that cousin|The cousin shows up on time. That's all
+Ta famille te compare à un cousin.|J'approuve, puis je fais deux fois plus d'efforts|Je me souviens de la toute première fois|Je sais des choses sur ce cousin|Il arrive à l'heure, lui. C'est tout
+عائلتك تقارنك بابن خالتك.|أوافقهم ثم أجتهد ضعف ما كنت|أتذكر أول مرة فعلوا ذلك|أعرف عنه أشياء لا يعرفونها|هو يصل في الموعد، هذا كل ما في الأمر
+@pral
+Someone finally says sorry to you.|I say "it's fine" before they finish|I accept. I don't delete anything|I point out the part they left out|I still hadn't opened their last message
+On s'excuse enfin auprès de toi.|Je dis « c'est rien » avant la fin de la phrase|J'accepte. Je n'efface rien|Je signale ce qui manque dans les excuses|Je n'avais pas encore ouvert le message d'avant
+شخص يعتذر لك أخيرا.|أقول «لا بأس» قبل أن يكمل|أقبل الاعتذار ولا أمسح شيئا|أنبهه إلى ما نسي أن يذكره|لم أفتح رسالته السابقة بعد
 @gpma
-It's karaoke night.|"Toilet!" Then home|I sing a duet I don't know|I brought my own microphone|That's not how the original goes
-Soirée karaoké.|« Toilettes ! » Puis chez moi|Je chante un duo que je ne connais pas|J'ai apporté mon propre micro|Ce n'est pas comme ça dans l'original
-سهرة كاريوكي.|«الحمام!» ثم إلى البيت|أغني ثنائية لا أعرفها|أحضرت الميكروفون الخاص بي|الأغنية الأصلية ليست هكذا
+A first date is going badly.|I've found the exit before the drinks arrive|I stay three hours and agree to a second|I talk more, to save the evening|We disagree about a film. I can't let it go
+Un premier rendez-vous se passe mal.|J'ai repéré la sortie avant les boissons|Je reste trois heures et j'accepte un deuxième|Je parle plus, pour sauver la soirée|On débat d'un film. Je ne lâche pas
+الموعد الأول يسير بشكل سيئ.|عرفت مكان المخرج قبل وصول المشروبات|أبقى ثلاث ساعات وأوافق على موعد ثان|أتكلم أكثر لإنقاذ السهرة|نختلف حول فيلم ولا أستطيع أن أسكت
 @gpma
-A friend introduces their new partner.|"Nice to meet you." I vanish|"You're perfect together!" They aren't|I tell them about my own love life|I ask three questions. Two wrong answers
-On te présente un nouvel amour.|« Salut ! » Et je disparais|« Vous allez trop bien ensemble ! » Non|Je raconte ma propre vie amoureuse|Je pose trois questions. Deux mauvaises réponses
-صديقك يعرّفك على حبه الجديد.|«تشرفنا»، ثم أختفي|«أنتما رائعان معا!» ليس صحيحا|أحكي عن حياتي العاطفية أنا|أطرح ثلاثة أسئلة، وجوابان خطأ
+Your crush is now with someone else.|I mute them both the same evening|I help choose the anniversary present|They'll compare everyone to me anyway|I give it two months
+Ton crush est en couple. Pas avec toi.|Je masque les deux le soir même|J'aide à choisir le cadeau|De toute façon, on me comparera toujours|Je leur donne deux mois
+الشخص الذي يعجبك ارتبط بغيرك.|أكتم الاثنين في الليلة نفسها|أساعد في اختيار الهدية|سيقارن الجميع بي على كل حال|أعطيهما شهرين
 @gpma
-Group photo!|I'm the blurry elbow|I take all of them. I'm in none|"Again. My left side this time"|"That's not how you use the flash"
-Photo de groupe !|Je suis le coude flou|Je les prends toutes. Je ne suis sur aucune|« On la refait. Mon profil gauche »|« Le flash, ça ne marche pas comme ça »
-صورة جماعية!|أنا ذلك الكوع غير الواضح|ألتقط كل الصور ولا أظهر في أي منها|«مرة أخرى. من جانبي الأيسر»|«الفلاش لا يُستعمل هكذا»
+Someone you love asks "what's wrong?"|"Nothing." And I go silent until Thursday|"Nothing!" And I make them dinner|I was hoping they'd ask an hour ago|"If you don't know, think about it"
+On te demande « qu'est-ce qui ne va pas ? »|« Rien. » Et silence jusqu'à jeudi|« Rien ! » Et je prépare à manger|J'attendais la question depuis une heure|« Si tu ne sais pas, réfléchis »
+شخص تحبه يسألك: «ما بك؟»|«لا شيء.» ثم صمت حتى الخميس|«لا شيء!» ثم أحضر له العشاء|كنت أنتظر هذا السؤال منذ ساعة|«إن كنت لا تعرف، ففكر قليلا»
 @gpma
-Someone wants your honest opinion.|"I'll get back to you." I won't|"It's perfect!" I saw nine mistakes|"It needs more of me in it"|I've waited years for this
-On veut ton avis sincère.|« Je te redis ça. » Non|« C'est parfait ! » J'ai vu neuf erreurs|« Il manque un peu de moi »|J'attends ça depuis des années
-شخص يريد رأيك بصراحة.|«سأخبرك لاحقا.» لن أفعل|«ممتاز!» ورأيت تسعة أخطاء|«ينقصه القليل مني»|أنتظر هذا منذ سنوات
+Someone you're dating asks to see your phone.|I'd rather be single|I hand it over and smile. My hands shake|They'd mostly find photos of me|I ask what they think they'll find
+On veut regarder dans ton téléphone.|Je préfère encore le célibat|Je le donne en souriant. Mes mains tremblent|Il y a surtout des photos de moi|Je demande ce qu'on espère y trouver
+شريكك يطلب أن يرى هاتفك.|أفضل أن أبقى وحدي|أعطيه الهاتف مبتسما ويداي ترتجفان|سيجد صوري أنا في الغالب|أسأله عما يتوقع أن يجد
 @gpma
-You're at a party and know nobody.|I befriend the dog, then leave|I wash dishes for two hours|By midnight, everyone knows me|I debate a stranger about cheese
-Une fête où tu ne connais personne.|Je discute avec le chien, puis je pars|Je fais la vaisselle pendant deux heures|À minuit, tout le monde me connaît|Je débats du fromage avec quelqu'un
-حفلة لا تعرف فيها أحدا.|أصادق القطة ثم أغادر|أغسل الصحون لمدة ساعتين|عند منتصف الليل يعرفني الجميع|أناقش شخصا غريبا في أنواع الجبن
+A friend needs you at 2 a.m.|I see it. Tomorrow I'll say I was asleep|I go. I have to be up at 7|I get it, and I tell them about my own 2 a.m.|I tell them what I'd have done
+On a besoin de toi à 2 h du matin.|Je vois le message. Demain, je dirai que je dormais|J'y vais. Je me lève à 7 h|Je comprends, et je raconte mes nuits à moi|Je dis ce que j'aurais fait à sa place
+صديق يحتاجك الساعة 2 صباحا.|أرى الرسالة، وغدا أقول إنني كنت نائما|أذهب إليه رغم أنني أستيقظ الساعة 7|أفهمه، وأحكي له عن ليالي أنا|أقول له ماذا كنت سأفعل مكانه
 @gpma
-Your team presents a project.|My part is "almost done". I'm offline|I did four people's parts|I do the intro, the ending and the bow|I correct my own team on stage
-Ton équipe présente un projet.|Ma partie est « presque finie ». Hors ligne|J'ai fait la partie de quatre personnes|Je fais l'intro, la fin et le salut|Je corrige ma propre équipe en direct
-فريقك يقدم مشروعا.|قسمي «شبه جاهز»، والهاتف مغلق|أنجزت أقسام أربعة أشخاص|لي المقدمة والخاتمة والتحية|أصحح لفريقي أمام الجميع
+You hurt someone you care about.|I keep away, so I don't make it worse|I say sorry until they're comforting me|I explain how hard it was for me too|I'm sorry. But they started it
+Tu as blessé quelqu'un à qui tu tiens.|Je prends mes distances pour ne pas aggraver|Je m'excuse jusqu'à ce qu'on me console|J'explique que c'était dur pour moi aussi|Pardon. Mais ce n'est pas moi qui ai commencé
+جرحت شخصا يهمك.|أبتعد حتى لا أزيد الأمر سوءا|أعتذر حتى يبدأ هو بمواساتي|أشرح أن الأمر كان صعبا علي أيضا|آسف، لكنه هو من بدأ
+@gpma
+You overhear friends describing you.|"Hard to reach." That's fair|"So nice!" I've never felt so tired|I stay to hear more|They got two things wrong
+Tu entends tes potes parler de toi.|« Difficile à joindre. » C'est juste|« Toujours là pour tout le monde. » Ça me fatigue|Je reste pour entendre la suite|Il y a deux erreurs dans leur description
+تسمع أصدقاءك يتكلمون عنك.|«يصعب الوصول إليه.» معهم حق|«طيب مع الجميع.» لم أشعر بتعب كهذا|أبقى لأسمع المزيد|أخطؤوا في نقطتين
+@gpma
+You want to end a relationship.|I reply less and less until they understand|I've wanted to for months. They look happy|I've already imagined the last scene|I have my reasons ready, in order
+Tu veux mettre fin à une relation.|Je réponds de moins en moins, jusqu'à ce que ça se voie|J'y pense depuis des mois. Mais je n'ose pas|J'ai déjà imaginé la dernière scène|J'ai mes raisons, et dans l'ordre
+تريد إنهاء علاقة.|أرد أقل فأقل حتى يفهم|أفكر في ذلك منذ شهور، لكنه يبدو سعيدا|تخيلت المشهد الأخير بالفعل|أسبابي جاهزة ومرتبة
 @orcl
-You sent a text to the wrong person.|I need a new name and a new country|They did it to me once. We're even|I send an official correction|I notice on Sunday
-Tu as envoyé un message à la mauvaise personne.|Il me faut un nouveau nom et un nouveau pays|On me l'a déjà fait. Égalité|J'envoie un rectificatif officiel|Je le remarque dimanche
-أرسلت رسالة إلى الشخص الخطأ.|أحتاج اسما جديدا وبلدا جديدا|فعلها معي مرة. تعادلنا|أرسل تصحيحا رسميا|ألاحظ ذلك يوم الأحد
+"Typing..." And then nothing.|I watch the screen for ten minutes|They didn't dare. I'll remember that|I write "just say it"|I see it the next day
+« En train d'écrire... » Et puis rien.|Je fixe l'écran pendant dix minutes|Pas le courage. Je m'en souviendrai|J'écris « vas-y, dis-le »|Je le vois le lendemain
+«يكتب الآن...» ثم لا شيء.|أحدق في الشاشة عشر دقائق|لم يجرؤ على قولها. لن أنسى ذلك|أكتب له: «قلها وانتهى الأمر»|أرى ذلك في اليوم التالي
 @orcl
-You're cooking for friends.|What if someone is allergic to water?|No dessert for whoever laughed in May|Everyone gets an apron and a task|They're here. I'm buying the onions
-Tu cuisines pour des amis.|Et si quelqu'un est allergique à l'eau ?|Pas de dessert pour qui a ri en mai|Un tablier et une mission par personne|Ils sont là. J'achète les oignons
-تطبخ لأصدقائك.|ماذا لو كان أحدهم عنده حساسية من الماء؟|لا حلوى لمن ضحك علي في مايو|لكل شخص مئزر ومهمة|وصلوا، وأنا أشتري البصل
+Someone you're dating liked their ex's photo.|I look at the date, the hour, the caption|I say nothing. I keep it for later|We need to agree on a few rules|My friends tell me. A week later
+Un like sur la photo d'un ex. Pas le tien.|Je vérifie la date, l'heure, la légende|Je ne dis rien. Je le garde pour plus tard|Il va falloir fixer quelques règles|Mes potes me le disent. Une semaine après
+شريكك وضع إعجابا على صورة الإكس.|أتفقد التاريخ والساعة والتعليق|لا أقول شيئا، وأحتفظ بها لوقتها|يجب أن نتفق على بعض القواعد|يخبرني أصدقائي بعد أسبوع
 @orcl
-You have a job interview.|I rehearse saying my own name|You rejected me in 2020. I remember|I'm the one asking the questions|"The traffic!" It's a video call
-Tu passes un entretien d'embauche.|Je répète mon propre prénom|Vous m'avez dit non en 2020. Je m'en souviens|C'est moi qui pose les questions|« Les bouchons ! » C'est en visio
-عندك مقابلة عمل.|أتدرب على نطق اسمي|رفضتموني في 2020. لم أنس|أنا من يطرح الأسئلة هنا|«زحمة السير!» والمقابلة عبر الفيديو
+It's 3 a.m. What's keeping you awake?|Something I said when I was 14|Something someone said to me when I was 14|Everything that could go wrong tomorrow|"One last episode", four episodes ago
+Il est 3 h du matin. Qu'est-ce qui t'empêche de dormir ?|Un truc que j'ai dit à 14 ans|Un truc qu'on m'a dit à 14 ans|Tout ce que je dois gérer demain|« Un dernier épisode », il y a quatre épisodes
+الساعة 3 صباحا. ما الذي يمنعك من النوم؟|شيء قلته وعمري 14 سنة|شيء قيل لي وعمري 14 سنة|كل ما علي ترتيبه غدا|«حلقة أخيرة»، قبل أربع حلقات
 @orcl
-It's moving day.|What if the new flat doesn't like me?|I note who suddenly has "back pain"|Boxes numbered, with a colour code|The van is here. Nothing is packed
-C'est le jour du déménagement.|Et si le nouvel appart ne m'aime pas ?|Je note qui a soudain « mal au dos »|Cartons numérotés, code couleur|Le camion est là. Rien n'est emballé
-يوم الانتقال إلى بيت جديد.|ماذا لو لم يحبني البيت الجديد؟|أسجل من أصابه «ألم في الظهر» فجأة|الصناديق مرقمة وملونة|وصلت الشاحنة ولم أجمع شيئا
+Someone you love isn't answering.|Something's wrong. I can feel it|Fine. I'll take just as long next time|I call. Then I call someone near them|They answered yesterday. I hadn't looked
+Quelqu'un que tu aimes ne répond pas.|Il y a un problème. Je le sens|D'accord. La prochaine fois, je mettrai autant de temps|J'appelle. Puis j'appelle son entourage|J'ai eu une réponse hier. Je n'avais pas regardé
+شخص تحبه لا يرد عليك.|هناك مشكلة، أشعر بذلك|حسنا، سأتأخر مثله في المرة القادمة|أتصل به، ثم أتصل بمن حوله|رد علي أمس ولم أنتبه
 @orcl
-Your parcel still hasn't arrived.|Did I upset the courier?|I have screenshots of every promise|I track it every nine minutes|It came last week. I missed it
-Ton colis n'est toujours pas arrivé.|J'ai vexé la livraison ?|J'ai une capture de chaque promesse|Je le suis toutes les neuf minutes|Il est venu la semaine dernière. Pas moi
-طردك لم يصل بعد.|هل أزعجت عامل التوصيل؟|عندي لقطات شاشة لكل وعودهم|أتابعه كل تسع دقائق|وصل الأسبوع الماضي وفاتني
+Your friends are planning your birthday.|What if they feel obliged to come?|I notice who offers to help. And who doesn't|I "help" until it's my plan|I'll be the last one there. Again
+Tes potes organisent ton anniversaire.|Et si tout le monde se sentait obligé de venir ?|Je vois qui propose d'aider. Et qui se tait|J'« aide » jusqu'à ce que ce soit mon plan|J'arriverai en dernier. Encore
+أصدقاؤك يخططون لعيد ميلادك.|ماذا لو شعروا أنهم مجبرون على الحضور؟|ألاحظ من عرض المساعدة ومن سكت|«أساعدهم» حتى تصبح الخطة خطتي|سأكون آخر من يصل، كالعادة
 @orcl
-You're losing at a video game.|Everyone is judging my thumbs|I know exactly who did this to me|I give orders to all the teammates|I'm still choosing my character
-Tu perds à un jeu vidéo.|Tout le monde juge mes pouces|Je sais exactement qui m'a fait ça|Je donne des ordres à toute l'équipe|Je choisis encore mon personnage
-تخسر في لعبة فيديو.|الجميع يحكم على أصابعي|أعرف بالضبط من فعل بي هذا|أعطي الأوامر للفريق كله|ما زلت أختار شخصيتي
+You meet your partner's family.|I replay one handshake all night|An aunt made one comment. I've kept it|I asked for names and topics in advance|I walk in with wet hair
+Tu rencontres ta belle-famille.|Je repense toute la nuit à une seule bise|Une tante a fait une remarque. Je l'ai gardée|J'ai demandé les prénoms et les sujets à l'avance|J'arrive les cheveux mouillés
+تقابل عائلة شريكك لأول مرة.|أفكر في مصافحة واحدة طوال الليل|قالت الخالة ملاحظة واحدة، وحفظتها|طلبت الأسماء والمواضيع مسبقا|أدخل وشعري مبلل
+@orcl
+You have to say sorry first.|I rewrite it eleven times|They still owe me one from before|I say it, with a plan for next time|I was going to. They were faster
+C'est à toi de t'excuser en premier.|Je réécris le message onze fois|On m'en doit encore une d'avant|Je le fais, avec un plan pour la suite|J'allais le faire. On m'a devancé
+عليك أن تعتذر أولا.|أعيد كتابة الرسالة إحدى عشرة مرة|ما زلت أنتظر اعتذارا سابقا منه|أعتذر، مع خطة للمرة القادمة|كنت سأفعل، لكنه سبقني
+@orcl
+You're looking at old photos.|I can see who was already tired of me|There are people I'd cut out|They're sorted by year, and by person|I still have to send them to everyone
+Tu regardes de vieilles photos.|Je vois qui en avait déjà marre de moi|Il y a des gens que je couperais|Elles sont triées par année et par personne|Je dois encore les envoyer à tout le monde
+تتصفح صورا قديمة.|أرى من كان قد مل مني بالفعل|هناك أشخاص أود قصهم من الصورة|هي مرتبة حسب السنة والأشخاص|ما زال علي إرسالها للجميع
 @grml
-A friend gets engaged.|I like the photo. Next June|They told me fourth. Fourth|"So what's my role on the day?"|I send congratulations after the wedding
-Des fiançailles dans ton groupe d'amis !|Je like la photo. En juin prochain|On me l'a dit en quatrième. Quatrième|« Et mon rôle le jour J ? »|Je félicite après le mariage
-خطوبة بين أصدقائك!|أضع إعجابا على الصورة. في يونيو القادم|أخبروا ثلاثة قبلي. ثلاثة!|«وما دوري في الحفل؟»|أبارك لهم بعد الزفاف
+Your ex writes "I was thinking about you".|I read it without opening it|I reread what they wrote on the last day|I knew it would come|I reply when they've stopped thinking
+Ton ex t'écrit « je pensais à toi ».|Je lis sans ouvrir le message|Je relis ce qu'on m'a écrit le dernier jour|Je savais que ça arriverait|Je réponds quand ce n'est plus d'actualité
+الإكس يكتب لك: «كنت أفكر فيك».|أقرأ الرسالة دون أن أفتحها|أعيد قراءة ما كتبه لي في آخر يوم|كنت أعرف أن هذا سيأتي|أرد بعد أن يتوقف عن التفكير
 @grml
-An old classmate messages you.|"Wrong number." It isn't|"You broke my blue pencil"|"You must have seen my profile"|I reply. They've since retired
-Quelqu'un de ton ancienne école t'écrit.|« Mauvais numéro. » Non|« Tu as cassé mon crayon bleu »|« Tu as vu mon profil, c'est ça ? »|Je réponds. C'est déjà la retraite
-زميل دراسة قديم يراسلك.|«الرقم خطأ.» ليس خطأ|«كسرت قلمي الأزرق»|«لا بد أنك رأيت حسابي»|أرد بعد أن يتقاعد
+Your best friend has a new best friend.|I step back. I don't say why|I know which week it started|They're like me, but quieter|I find out at the birthday
+Ta personne préférée a une nouvelle personne préférée.|Je m'éloigne. Sans dire pourquoi|Je sais quelle semaine ça a commencé|C'est comme moi, en moins drôle|Je l'apprends à l'anniversaire
+أقرب صديق لك صار له صديق أقرب.|أبتعد دون أن أقول السبب|أعرف في أي أسبوع بدأ ذلك|يشبهني، لكنه أقل مرحا|أكتشف ذلك في عيد الميلاد
 @grml
-It's New Year's Eve.|23:50. "Toilet!" Goodbye|I list who didn't write last year|At midnight, the toast is about me|I shout "Happy New Year!" at 00:20
-C'est le réveillon du Nouvel An.|23 h 50. « Toilettes ! » Adieu|Je liste qui n'a pas écrit l'an dernier|À minuit, on trinque à moi|Je crie « bonne année » à 0 h 20
-ليلة رأس السنة.|23:50. «الحمام!» ووداعا|أكتب قائمة من لم يراسلني العام الماضي|عند منتصف الليل، الكلمة عني أنا|أصرخ «سنة سعيدة» عند 00:20
+Think of someone you no longer talk to. Why?|I stopped replying. I don't know why|They know what they did|I think I was too much for them|We said "see you soon" two years ago
+Pense à quelqu'un à qui tu ne parles plus. Pourquoi ?|J'ai arrêté de répondre. Je ne sais pas pourquoi|La personne sait ce qu'elle a fait|Je prenais trop de lumière, je crois|On s'est dit « à bientôt » il y a deux ans
+فكر في شخص لم تعد تكلمه. لماذا؟|توقفت عن الرد، ولا أعرف السبب|هو يعرف ماذا فعل|أظن أن حضوري كان أكبر من احتماله|قلنا «نلتقي قريبا» قبل سنتين
 @grml
-You get a seven minute voice message.|I hear nothing. I say nothing|I save it. It may be useful one day|I send eleven minutes back|I listen to it next month
-Tu reçois un vocal de sept minutes.|Je n'entends rien. Je ne dis rien|Je le garde. Ça peut servir|J'en renvoie un de onze minutes|Je l'écoute le mois prochain
-رسالة صوتية مدتها سبع دقائق.|لا أسمع شيئا ولا أقول شيئا|أحتفظ بها، قد تنفعني يوما|أرد بإحدى عشرة دقيقة|أسمعها الشهر القادم
+It's your birthday.|My phone is off until tomorrow|I notice who hasn't written|I've been dropping hints since Monday|I'll thank everyone next week
+C'est ton anniversaire.|Téléphone éteint jusqu'à demain|Je remarque qui n'a pas écrit|Je glisse des indices depuis lundi|Je remercierai tout le monde la semaine prochaine
+اليوم عيد ميلادك.|هاتفي مغلق حتى الغد|ألاحظ من لم يكتب لي|ألمح للجميع منذ يوم الاثنين|سأشكر الجميع الأسبوع القادم
 @grml
-There's a goodbye card for a colleague.|I don't sign. Nobody notices|"Good luck. You still owe me lunch"|I take the whole middle page|I sign it after they've gone
-Une carte d'adieu circule pour un départ.|Je ne signe pas. Personne ne le voit|« Bonne chance. Tu me dois un déjeuner »|Je prends toute la page du milieu|Je signe une fois la personne partie
-بطاقة وداع لزميل سيغادر.|لا أوقع، ولا أحد يلاحظ|«بالتوفيق. لي عندك غداء»|آخذ الصفحة الوسطى كلها|أوقع بعد رحيله
+You see your ex with someone new.|I cross the street. They never saw me|I could describe that jacket in ten years|I suddenly laugh a bit too loudly|So it really was over
+Tu croises ton ex avec quelqu'un.|Je change de trottoir. Ni vu ni connu|Dans dix ans, je pourrai décrire cette veste|D'un coup, je ris un peu trop fort|Donc c'était vraiment fini
+ترى الإكس مع شخص جديد.|أعبر إلى الرصيف الآخر ولا يراني أحد|سأستطيع وصف تلك السترة بعد عشر سنوات|فجأة أضحك بصوت أعلى من اللازم|إذن، لقد انتهى الأمر فعلا
+@grml
+Someone tells you "you never open up".|I nod and ask about their day|I did once. It was used against me|Me? I talk about myself all the time|I will. Just not tonight
+On te dit « tu ne te confies jamais ».|J'acquiesce et je demande comment s'est passée sa journée|Je l'ai fait une fois. Ça s'est retourné contre moi|Moi ? Je parle de moi tout le temps|Je vais le faire. Mais pas ce soir
+يقال لك: «أنت لا تفتح قلبك أبدا».|أهز رأسي وأسأله عن يومه|فعلتها مرة واستُعملت ضدي|أنا؟ أتكلم عن نفسي طوال الوقت|سأفعل، لكن ليس الليلة
+@grml
+Big family dinner.|I eat fast and disappear into a bedroom|There's one person I don't sit next to|I save my news for when everyone's there|They started without me. They know me
+Grand repas de famille.|Je mange vite et je m'isole dans une chambre|Il y a une personne à côté de qui je ne m'assois pas|Je garde ma nouvelle pour quand tout le monde est là|Ils ont commencé sans moi. Ils me connaissent
+عشاء عائلي كبير.|آكل بسرعة وأختفي في إحدى الغرف|هناك شخص واحد لا أجلس بجانبه|أحتفظ بأخباري حتى يجتمع الجميع|بدؤوا من دوني، فهم يعرفونني
+@grml
+Someone close hasn't spoken to you all week.|I hadn't spoken to them either|They'll get the same week back|I post something, so they remember me|A whole week? Already?
+Quelqu'un de proche ne t'a pas parlé de la semaine.|Je n'ai pas écrit non plus|Je lui rendrai la même semaine|Je poste un truc, pour qu'on pense à moi|Une semaine ? Déjà ?
+شخص قريب منك لم يكلمك طوال الأسبوع.|وأنا أيضا لم أكلمه|سأرد له الأسبوع نفسه|أنشر شيئا حتى يتذكرني|أسبوع كامل؟ بهذه السرعة؟
 @opca
-Someone cries in front of you.|Was it me? It was me|I cry too, to be polite|Tissue, water, action plan|"Technically, it's not that bad"
-Quelqu'un pleure devant toi.|C'est ma faute ? C'est ma faute|Je pleure aussi, par politesse|Mouchoir, eau, plan d'action|« Techniquement, ce n'est pas si grave »
-شخص يبكي أمامك.|هل أنا السبب؟ أنا السبب|أبكي معه من باب المجاملة|منديل وماء وخطة عمل|«في الحقيقة، الأمر ليس سيئا لهذه الدرجة»
+Someone tells you "do what you want".|That means I shouldn't|I do what they want|Good. I was going to anyway|I ask them to say it again, clearly
+On te dit « fais ce que tu veux ».|Ça veut dire qu'il ne faut pas|Je fais ce que l'autre veut|Tant mieux. J'allais le faire de toute façon|Je demande de le répéter, clairement
+يقال لك: «افعل ما تريد».|هذا يعني أن علي ألا أفعل|أفعل ما يريده هو|جيد، كنت سأفعل ذلك على كل حال|أطلب منه أن يعيدها بوضوح
 @opca
-The waiter asks "is everything OK?"|Why? Shouldn't it be?|"Perfect!" There's a hair in it|I have some notes for the kitchen|"Carbonara doesn't have cream"
-Au resto, on te demande si tout va bien.|Pourquoi ? Ça ne devrait pas ?|« Parfait ! » Il y a un cheveu|J'ai quelques notes pour la cuisine|« Il n'y a pas de crème dans la carbonara »
-النادل يسأل: «هل كل شيء جيد؟»|لماذا؟ هل هناك مشكلة؟|«ممتاز!» وفي الطبق شعرة|عندي بعض الملاحظات للمطبخ|«الكاربونارا لا تحتوي على كريمة»
+Someone you live with is in a bad mood.|It's me. What did I do?|Tea, jokes, food. I try everything|I ask what we can do to fix it|I tell them where it comes from
+Mauvaise humeur à la maison. Pas la tienne.|C'est moi. J'ai fait quoi ?|Thé, blagues, repas. J'essaie tout|Je demande comment on peut régler ça|J'explique d'où ça vient
+شخص يعيش معك مزاجه سيئ.|أنا السبب. ماذا فعلت؟|شاي ونكت وطعام. أجرب كل شيء|أسأله كيف نحل المشكلة|أشرح له سبب مزاجه
 @opca
-You're babysitting tonight.|I look up "normal baby noises" all night|I said yes. To three families|The children now have a timetable|I win a debate with a four year old
-Tu gardes des enfants ce soir.|Je cherche « bruits normaux de bébé » toute la nuit|J'ai dit oui. À trois familles|Les enfants ont maintenant un planning|Je gagne un débat contre un enfant de 4 ans
-ستعتني بأطفال هذا المساء.|أبحث طوال الليل: «أصوات الأطفال الطبيعية»|وافقت لثلاث عائلات|صار للأطفال جدول زمني|أفوز في نقاش ضد طفل عمره 4 سنوات
+Someone gives you a real compliment.|I look for what they really mean|I give three back straight away|I show them what still isn't finished|I nod. It's accurate
+On te fait un vrai compliment.|Je cherche ce que ça cache|J'en rends trois tout de suite|Je montre ce qui n'est pas encore fini|Je hoche la tête. C'est exact
+شخص يمدحك بصدق.|أبحث عما يقصده فعلا|أرد بثلاث مجاملات فورا|أريه ما لم يكتمل بعد|أهز رأسي، فهذا صحيح
 @opca
-Board game night.|Twelve minutes for one move|I let everyone win|I'm the bank, the judge and the clock|I've read the rules. You haven't
-Soirée jeux de société.|Douze minutes pour un seul coup|Je laisse gagner tout le monde|Je suis la banque, l'arbitre et le chrono|J'ai lu les règles. Pas vous
-سهرة ألعاب مع الأصدقاء.|12 دقيقة لحركة واحدة|أترك الجميع يفوز|أنا البنك والحكم والساعة|أنا قرأت القواعد، وأنتم لا
+"Do you like the person I'm seeing?"|Why are they asking? What did I show?|"I love them!" I've lost sleep over it|With a few changes, yes|I tell the truth. Nobody thanks me
+« Tu l'aimes bien, la personne que je vois ? »|Pourquoi cette question ? Ça se voit ?|« J'adore ! » J'en perds le sommeil|Avec quelques réglages, oui|Je dis la vérité. On ne me remercie pas
+«هل يعجبك الشخص الذي ارتبطت به؟»|لماذا هذا السؤال؟ هل ظهر علي شيء؟|«أحببته جدا!» وأنا لا أنام بسببه|مع بعض التعديلات، نعم|أقول الحقيقة ولا يشكرني أحد
 @opca
-A friend can't choose an outfit.|What if I ruin their life?|"All seven are perfect!"|It's on the bed already. Shoes too|"That's not beige, it's ecru"
-On te demande d'aider à choisir une tenue.|Et si je gâche sa vie ?|« Les sept sont parfaites ! »|C'est déjà prêt sur le lit. Avec les chaussures|« Ce n'est pas beige, c'est écru »
-صديقك محتار في اختيار ملابسه.|ماذا لو دمرت حياته؟|«السبعة كلها رائعة!»|كل شيء جاهز على السرير، مع الحذاء|«هذا ليس بيج، هذا عاجي»
+Someone you helped doesn't need you any more.|Did they ever?|I find something else to do for them|I check how they're doing it now|They'll be back
+Quelqu'un que tu aidais n'a plus besoin de toi.|Est-ce que je servais à quelque chose ?|Je trouve autre chose à faire pour cette personne|Je regarde comment ça se passe sans moi|On reviendra me voir
+شخص كنت تساعده لم يعد يحتاج إليك.|هل كان يحتاجني أصلا؟|أجد شيئا آخر أفعله من أجله|أتفقد كيف يفعلها الآن|سيعود إلي
+@opca
+You feel jealous.|In one hour I've imagined the whole story|"Have fun!" And I stare at the ceiling|I ask who, where and until when|I'm not jealous. I just notice things
+Tu ressens de la jalousie.|En une heure, j'ai imaginé toute l'histoire|« Amuse-toi bien ! » Et je fixe le plafond|Je demande qui, où et jusqu'à quelle heure|Ce n'est pas de la jalousie. J'observe
+تشعر بالغيرة.|في ساعة واحدة تخيلت القصة كلها|«استمتع بوقتك!» ثم أحدق في السقف|أسأل: مع من وأين وإلى متى؟|ليست غيرة، أنا فقط ألاحظ
+@opca
+You let someone down.|I still think about it on the bus|I say yes to everything they ask for a month|I make sure it can't happen again|I had warned them, though
+Tu as déçu quelqu'un.|J'y pense encore dans le bus|Pendant un mois, je dis oui à tout|Je m'arrange pour que ça ne se reproduise plus|J'avais pourtant prévenu
+خيبت ظن شخص ما.|ما زلت أفكر في ذلك في الحافلة|أوافق على كل ما يطلبه لمدة شهر|أتأكد من ألا يتكرر ذلك|مع أنني حذرته مسبقا
+@opca
+Someone hugs you and says "you can let go now".|Of what? What can they see?|"I'm fine!" My voice is a bit high|I can't. Who'd take care of it?|I will, when they admit it
+On te serre fort : « tu peux lâcher, maintenant ».|Lâcher quoi ? Ça se voit tant que ça ?|« Tout va bien ! » Ma voix monte un peu|Impossible. Qui s'en occuperait ?|D'accord, quand on reconnaîtra que j'ai raison
+يحضنك شخص ويقول: «يمكنك أن ترتاح الآن».|أرتاح من ماذا؟ هل الأمر واضح علي؟|«أنا بخير!» بصوت مرتفع قليلا|لا أستطيع. من سيهتم بكل شيء؟|سأرتاح عندما يعترف بذلك
 @gaol
-Time to split the bill.|I left. Through the kitchen|I recalculate. You're off by 0.40|Did I eat more bread than the others?|"I'll pay you back!" In autumn
-C'est le moment de partager l'addition.|Plus personne. Sortie par la cuisine|Je recalcule. Il y a 0,40 d'erreur|J'ai mangé plus de pain que les autres ?|« Je te rembourse ! » En automne
-حان وقت تقسيم الحساب.|خرجت من باب المطبخ|أعيد الحساب. هناك خطأ بمقدار 0.40|هل أكلت خبزا أكثر من غيري؟|«سأرد لك المبلغ!» في الخريف
+"Where do you see us in a year?"|I check my phone. Nobody's calling|First, let's talk about what you said earlier|There's an "us"? Since when?|I'm still on last week's question
+« Tu nous vois où dans un an ? »|Je regarde mon téléphone. Personne n'appelle|D'abord, revenons sur ce que tu as dit tout à l'heure|Il y a un « nous » ? Depuis quand ?|J'en suis encore à la question de la semaine dernière
+«أين ترانا بعد سنة؟»|أنظر إلى هاتفي، ولا أحد يتصل|أولا، لنعد إلى ما قلته قبل قليل|هل هناك «نحن»؟ منذ متى؟|ما زلت أفكر في سؤال الأسبوع الماضي
 @gaol
-You spot someone you know in a shop.|I hide behind the pasta|"That one's cheaper over there"|Wave? Nod? I waved at a stranger|I recognise them once I'm home
-Tu croises une connaissance au supermarché.|Je me cache derrière les pâtes|« C'est moins cher là-bas »|Un signe ? Un sourire ? J'ai salué la mauvaise personne|Je percute une fois à la maison
-رأيت شخصا تعرفه في المتجر.|أختبئ خلف المعكرونة|«هذا أرخص هناك»|ألوّح؟ أبتسم؟ لوّحت لشخص غريب|أتذكر من هو عندما أصل إلى البيت
+Someone is really angry with you.|I wait for it to pass. It can take months|I let them finish, then I fix the details|I say sorry before I know why|They've calmed down by the time I see it
+Quelqu'un t'en veut vraiment.|J'attends que ça passe. Ça peut durer des mois|Je laisse finir, puis je corrige les détails|Je m'excuse avant de savoir pourquoi|Quand je vois le message, c'est déjà retombé
+شخص غاضب منك فعلا.|أنتظر حتى يهدأ، وقد يستغرق ذلك شهورا|أتركه ينهي كلامه ثم أصحح التفاصيل|أعتذر قبل أن أعرف السبب|عندما أرى رسالته يكون قد هدأ
 @gaol
-"What are you thinking about?"|"Nothing." I leave the room|"That you were wrong about the cat"|How much time do you have?|"Sorry, what was the question?"
-« Tu penses à quoi ? »|« À rien. » Je quitte la pièce|« À ton erreur sur le chat »|Tu as combien de temps ?|« Pardon, c'était quoi la question ? »
-«في ماذا تفكر؟»|«لا شيء.» وأغادر الغرفة|«في أنك كنت على خطأ بخصوص القطة»|كم عندك من الوقت؟|«عفوا، ما كان السؤال؟»
+Your dad calls. For no reason.|I let it ring, then text "what's up?"|We end up debating something from the news|No reason? Who's in hospital?|I was meant to call him on Sunday
+Ton père appelle. Sans raison.|Je laisse sonner, puis j'écris « oui ? »|On finit par débattre de l'actualité|Sans raison ? Qui est à l'hôpital ?|C'était à moi de l'appeler dimanche
+والدك يتصل بلا سبب.|أتركه يرن ثم أكتب «نعم؟»|ينتهي بنا الأمر إلى نقاش حول الأخبار|بلا سبب؟ من في المستشفى؟|كان علي أن أتصل به يوم الأحد
 @gaol
-It's a video meeting.|Camera off. I'm at the beach|"You're on mute. As I was saying"|Is my face always like that?|"Can you hear me?" It's the end
-C'est l'heure de la visio.|Caméra coupée. Je suis à la plage|« Ton micro est coupé. Je disais donc »|Mon visage est toujours comme ça ?|« Vous m'entendez ? » C'est la fin
-اجتماع عبر الفيديو.|الكاميرا مغلقة، وأنا على الشاطئ|«الميكروفون عندك مغلق. كما كنت أقول»|هل وجهي هكذا دائما؟|«هل تسمعونني؟» وقد انتهى الاجتماع
+You realise, mid-argument, that you're wrong.|I suddenly have to go|I go back to the part where I was right|I'll think about this for ten years|I admit it. Three weeks later
+En pleine dispute, tu réalises que tu as tort.|D'un coup, je dois partir|Je reviens au moment où j'avais raison|J'y penserai encore dans dix ans|Je le reconnais. Trois semaines après
+في وسط الخلاف تدرك أنك مخطئ.|فجأة يجب أن أذهب|أعود إلى النقطة التي كنت فيها على حق|سأفكر في هذا لعشر سنوات|أعترف بذلك بعد ثلاثة أسابيع
 @gaol
-You sign up for a race with a friend.|I signed up. They ran alone|I correct their breathing|What if I'm last? What if I win?|It's over. I'm tying my laces
-Une course à pied à deux.|Inscription faite. L'autre a couru sans moi|Je corrige sa respiration|Et si je finis en dernier ? Et si je gagne ?|C'est fini. Je fais mes lacets
-سباق جري مع صديق.|سجلت اسمي، وركض وحده|أصحح له طريقة التنفس|ماذا لو وصلت في الأخير؟ ماذا لو فزت؟|انتهى السباق وأنا أربط حذائي
+You really like someone. How does it show?|It doesn't. They think I hate them|I tease them about everything they say|I know when they were last online|I tell them just before they move away
+Quelqu'un te plaît vraiment. Ça se voit comment ?|Ça ne se voit pas. On croit que je déteste cette personne|Je contredis tout ce qu'elle dit, gentiment|Je sais quand elle était en ligne|Je le dis juste avant son déménagement
+شخص يعجبك فعلا. كيف يظهر ذلك عليك؟|لا يظهر، ويظن أنني أكرهه|أخالفه في كل ما يقول، بلطف|أعرف متى كان آخر ظهور له|أخبره قبل أن ينتقل إلى مدينة أخرى
+@gaol
+"Are we OK, you and me?"|"Yeah, of course." I don't write again|Yes, if we agree on what happened|We were. Until that question|Were we not OK?
+« Ça va, toi et moi ? »|« Oui, bien sûr. » Et je n'écris plus|Oui, si on est d'accord sur ce qui s'est passé|Ça allait. Jusqu'à cette question|Ça n'allait pas ?
+«هل نحن بخير، أنا وأنت؟»|«أكيد.» ثم لا أكتب له بعدها|نعم، إذا اتفقنا على ما حدث|كنا بخير حتى هذا السؤال|هل كان هناك شيء؟
+@gaol
+A close friend stops writing to you.|It suits me. I owed them a reply|They'll see that I had a point|I wonder which sentence did it|I notice when summer comes
+Quelqu'un de proche arrête de t'écrire.|Ça m'arrange. Je lui devais une réponse|Un jour, on verra que je n'avais pas tort|Je cherche quelle phrase a tout cassé|Je m'en aperçois en été
+صديق قريب توقف عن مراسلتك.|هذا يريحني، كنت مدينا له برد|سيفهم يوما أن كلامي كان صحيحا|أبحث عن الجملة التي أفسدت كل شيء|ألاحظ ذلك عندما يأتي الصيف
+@gaol
+You find a love message you once wrote.|I delete the whole conversation|I still agree with most of it|I'm so embarrassed my teeth hurt|Oh. I never sent it
+Tu retrouves un message d'amour que tu as écrit.|J'efface toute la conversation|Je suis toujours d'accord avec l'essentiel|J'ai tellement honte que j'en ai mal aux dents|Ah. Je ne l'ai jamais envoyé
+تجد رسالة حب كتبتها في الماضي.|أمسح المحادثة كلها|ما زلت أتفق مع معظم ما فيها|أشعر بإحراج يؤلم أسناني|آه، لم أرسلها أبدا
 @mpcr
-Choosing a restaurant for six people.|Somewhere they know my name|"I like everything!" I don't|I booked it on Monday|Not there. They know what they did
-Il faut choisir un resto pour six.|Là où on connaît mon nom|« J'aime tout ! » Non|J'ai réservé lundi|Pas là-bas. Ils savent ce qu'ils ont fait
-اختيار مطعم لستة أشخاص.|مكان يعرفون فيه اسمي|«أحب كل شيء!» لا أحب|حجزت منذ يوم الاثنين|ليس هناك. هم يعرفون ماذا فعلوا
+Your friend gets the thing you always wanted.|I'm happy for them. It makes me think about me|I organise the party. I cry in the toilet|I tell them how to make the most of it|I notice who they told before me
+On obtient ce dont tu as toujours rêvé. Pas toi.|Bravo. Ça me fait réfléchir à ma vie à moi|J'organise la fête. Je pleure aux toilettes|J'explique comment bien en profiter|Je remarque qui l'a su avant moi
+صديقك حصل على ما حلمت به دائما.|أفرح له، ثم أفكر في حياتي أنا|أنظم الحفلة وأبكي في الحمام|أشرح له كيف يستفيد من ذلك|ألاحظ من عرف قبلي
 @mpcr
-There's a new baby in the family.|"It looks just like me"|I now babysit every weekend|Feeding chart, in three colours|They took the name I wanted
-Un bébé arrive dans la famille.|« C'est tout moi »|Je le garde maintenant tous les week-ends|Tableau des biberons, en trois couleurs|On m'a volé le prénom que je voulais
-مولود جديد في العائلة.|«يشبهني تماما»|صرت أعتني به كل عطلة أسبوع|جدول الرضاعة بثلاثة ألوان|أخذوا الاسم الذي أردته
+Someone you love forgets an important date.|I make sure everyone sees I'm "fine"|I say I'd forgotten too|I had reminded them. Twice|I say "it's nothing". It isn't nothing
+Quelqu'un que tu aimes oublie une date importante.|Je montre bien à tout le monde que « ça va »|Je dis que j'avais oublié aussi|Je l'avais rappelé. Deux fois|Je dis « c'est rien ». Ce n'est pas rien
+شخص تحبه ينسى تاريخا مهما.|أحرص على أن يرى الجميع أنني «بخير»|أقول إنني نسيت أيضا|ذكرته بذلك مرتين|أقول «لا شيء»، وهو ليس لا شيء
 @mpcr
-Someone tells a very long story.|"Wait, mine is better"|I laugh in the right places. I'm lost|"You have two minutes left"|In March, it ended differently
-Quelqu'un raconte une très longue histoire.|« Attends, la mienne est mieux »|Je ris aux bons moments. Je n'ai rien suivi|« Il te reste deux minutes »|En mars, la fin était différente
-شخص يحكي قصة طويلة جدا.|«لحظة، قصتي أفضل»|أضحك في الوقت المناسب ولم أفهم شيئا|«بقيت لك دقيقتان»|في مارس كانت النهاية مختلفة
+Your partner goes out without you.|I post a better evening than theirs|"Have fun!" I don't sleep until they're back|Just the address, the names and the time|They had a great time without me in May too
+Ta moitié sort sans toi.|Je poste une soirée encore mieux|« Amuse-toi ! » Je ne dors pas avant son retour|Juste l'adresse, les prénoms et l'heure|En mai aussi, c'était super sans moi
+شريكك يخرج من دونك.|أنشر سهرة أجمل من سهرته|«استمتع!» ولا أنام حتى يعود|فقط العنوان والأسماء وساعة العودة|في مايو أيضا كان الأمر رائعا بدوني
 @mpcr
-You're in a play.|I'm a tree. The lead tree|I play four parts and sell the tickets|I direct from behind the curtain|I was the sheep at school. Never forget
-Tu joues dans une pièce de théâtre.|Je fais l'arbre. L'arbre principal|Je joue quatre rôles et je vends les billets|Je dirige depuis les coulisses|À l'école, je faisais le mouton. Je n'oublie pas
-تشارك في مسرحية.|أنا الشجرة. الشجرة الرئيسية|أؤدي أربعة أدوار وأبيع التذاكر|أدير كل شيء من خلف الستار|في المدرسة أعطوني دور الخروف. لم أنس
+You're ill in bed.|I tell people it might be the end|"I'm fine!" I go in anyway|I run everything from under the blanket|I notice who asks how I am
+Tu es au lit avec de la fièvre.|J'annonce que c'est peut-être la fin|« Ça va ! » J'y vais quand même|Je dirige tout depuis la couette|Je remarque qui prend des nouvelles
+أنت مريض في السرير.|أخبر الجميع أنها ربما النهاية|«أنا بخير!» وأذهب رغم ذلك|أدير كل شيء من تحت البطانية|ألاحظ من سأل عني
 @mpcr
-Your team loses the match.|"I was amazing, though"|I apologise to both teams|I had a plan. With arrows|Number 7. I'll remember that pass
-Ton équipe perd le match.|« Moi, j'ai été incroyable »|Je m'excuse auprès des deux équipes|J'avais un plan. Avec des flèches|Le numéro 7. Je n'oublierai pas cette passe
-فريقك يخسر المباراة.|«لكن أدائي كان مذهلا»|أعتذر للفريقين|كانت عندي خطة، وفيها أسهم|الرقم 7. لن أنسى تلك التمريرة
+Your family tells stories about you as a child.|I add the details. It deserves it|I laugh at the one that still hurts|I was already looking after everyone|They always leave out the same part
+Ta famille raconte ton enfance.|J'ajoute des détails. Ça le mérite|Je ris de l'histoire qui fait encore mal|Je m'occupais déjà de tout le monde|On oublie toujours le même passage
+عائلتك تحكي قصصا عن طفولتك.|أضيف التفاصيل، فالقصة تستحق|أضحك على القصة التي ما زالت تؤلمني|كنت أهتم بالجميع منذ ذلك الوقت|ينسون دائما الجزء نفسه
+@mpcr
+Someone new wants to get close to you.|I show them my best side. For months|I like everything they like|There's a trial period. They don't know it|I tell them what the last one did
+Quelqu'un veut entrer dans ta vie.|Je montre mon meilleur côté. Pendant des mois|J'aime tout ce que cette personne aime|Il y a une période d'essai. Secrète|Je raconte ce que l'ex a fait
+شخص جديد يريد أن يقترب منك.|أريه أجمل ما عندي لعدة شهور|أحب كل ما يحبه هو|هناك فترة تجربة لا يعلم بها|أحكي له ماذا فعل من قبله
+@mpcr
+You had a fight with your best friend.|I tell everyone. My version|I say sorry. I'm not sure what for|I decide when it's over|We make up. I keep the messages
+Dispute avec ta personne préférée.|Je raconte tout à tout le monde. Ma version|Je m'excuse. Je ne sais pas trop de quoi|Je décide quand c'est terminé|On se réconcilie. Je garde les messages
+تشاجرت مع أقرب صديق لك.|أحكي للجميع، بروايتي أنا|أعتذر ولا أعرف عن ماذا بالضبط|أنا أقرر متى ينتهي الخلاف|نتصالح وأحتفظ بالرسائل
+@mpcr
+What do you look at first in the morning?|Who watched my story|Who needs something from me|What has to get done today|Whether they've said sorry yet
+Tu regardes quoi en premier le matin ?|Qui a vu ma story|Qui a besoin de moi|Ce qu'il y a à faire aujourd'hui|Si on s'est enfin excusé
+ما أول شيء تنظر إليه في الصباح؟|من شاهد قصتي|من يحتاج مني شيئا|ما يجب إنجازه اليوم|هل وصلني الاعتذار أم لا
 @gomc chat
-what are you doing this weekend?|*Seen at 14:02|why? did I forget something? is it your birthday?|Being fabulous. You may come|Market at 9, laundry at 11, free from 14:00
-tu fais quoi ce week-end ?|*Vu à 14 h 02|pourquoi ? j'ai oublié un truc ? c'est ton anniversaire ?|Je brille. Tu peux venir|Marché à 9 h, lessive à 11 h, libre à 14 h
-ما خطتك لعطلة الأسبوع؟|*قُرئت الساعة 14:02|لماذا؟ هل نسيت شيئا؟ هل هو عيد ميلادك؟|التألق. الحضور مسموح|السوق 9:00، الغسيل 11:00، وقت حر 14:00
+hey, can we talk?|*Seen at 14:02|omg what did I do. is it about tuesday. I'm sorry|Wait. Are you in love with me?|Thursday, 18:15 to 18:30
+coucou, on peut parler ?|*Vu à 14 h 02|oh non j'ai fait quoi. c'est mardi ? pardon|Attends. C'est une déclaration d'amour ?|Jeudi, de 18 h 15 à 18 h 30
+مرحبا، ممكن نتكلم؟|*قُرئت الساعة 14:02|يا إلهي ماذا فعلت؟ بسبب يوم الثلاثاء؟ سامحني|لحظة، هل هذا اعتراف بالحب؟|الخميس من 18:15 إلى 18:30
 @gomc chat
-i have a surprise for you|*Seen. Phone switched off|good or bad? on a scale of 1 to 10?|Finally! Is it a cake with my face on it?|No surprises. Send me the details
-j'ai une surprise pour toi|*Vu. Téléphone éteint|bonne ou mauvaise ? sur une échelle de 1 à 10 ?|Enfin ! Un gâteau avec ma tête dessus ?|Pas de surprise. Envoie les détails
-عندي لك مفاجأة|*قُرئت. الهاتف مغلق|جيدة أم سيئة؟ من 1 إلى 10؟|أخيرا! كعكة عليها صورتي؟|لا للمفاجآت. أرسل التفاصيل
+do you miss me?|*Seen. Going for a walk|Yes! Is that too much? That was too much|You must miss me terribly|Yes. Mostly on Tuesdays
+je te manque ?|*Vu. En promenade|Oui ! C'est trop ? C'était trop|Je dois te manquer énormément|Oui. Surtout le mardi
+هل اشتقت إلي؟|*قُرئت. خرجت أتمشى|نعم! هل هذا كثير؟ كان كثيرا|لا بد أنك اشتقت إلي كثيرا|نعم. خصوصا أيام الثلاثاء
 @gomc chat
-do you miss me?|*Seen at 14:02|Yes! Is that too much? That was too much|You must miss me terribly|Yes. Mostly on Tuesdays
-je te manque ?|*Vu à 14 h 02|Oui ! C'est trop ? C'était trop|Je dois te manquer énormément|Oui. Surtout le mardi
-هل اشتقت إلي؟|*قُرئت الساعة 14:02|نعم! هل هذا كثير؟ كان كثيرا|لا بد أنك اشتقت إلي كثيرا|نعم. خصوصا أيام الثلاثاء
+who was that in your story?|*Story deleted|Nobody!! Why? What did you hear?|Finally. I posted it for you|A cousin. Any other questions?
+c'était qui dans ta story ?|*Story supprimée|Personne !! Pourquoi ? On t'a dit quoi ?|Enfin. Je l'ai postée pour toi|Ma famille. D'autres questions ?
+من كان معك في القصة؟|*حُذفت القصة|لا أحد!! لماذا؟ ماذا سمعت؟|أخيرا. نشرتها من أجلك|من العائلة. هل من أسئلة أخرى؟
+@gomc chat
+you were online at 3 am|*Last seen: hidden|I was rereading our chat from 2022. Normal|You check when I'm online? Cute|I was planning our summer
+tu étais en ligne à 3 h du matin|*Dernière connexion : masquée|Je relisais nos messages de 2022. Normal|Tu regardes quand je suis en ligne ? Mignon|Je planifiais notre été
+كنت متصلا الساعة 3 صباحا|*آخر ظهور: مخفي|كنت أعيد قراءة رسائلنا من 2022. عادي|تراقب متى أكون متصلا؟ لطيف|كنت أخطط لصيفنا
 @pral chat
-can you help me move on sunday?|Of course!!! (it's my birthday)|And where were you when I moved?|Never move on a Sunday. Look it up|Sure! Oh. You've finished?
-tu m'aides à déménager dimanche ?|Bien sûr !!! (c'est mon anniversaire)|Et toi, tu étais où pour le mien ?|On ne déménage jamais un dimanche. Renseigne-toi|Oui ! Ah. C'est déjà fini ?
-هل تساعدني في نقل البيت يوم الأحد؟|طبعا!!! (هو يوم عيد ميلادي)|وأين كنت عندما نقلت بيتي؟|لا أحد ينقل بيته يوم الأحد. معلومة معروفة|أكيد! آه، انتهيتم؟
-@pral chat
-i made you a cake!|My favourite!!! (I can't stand it)|Last time, everyone got one but me|That's a tart|Yum! Is it still good? It's Thursday
-je t'ai fait un gâteau !|Mon préféré !!! (je déteste ça)|La dernière fois, tout le monde en a eu sauf moi|C'est une tarte|Miam ! Il est encore bon ? On est jeudi
-حضرت لك كعكة!|المفضلة عندي!!! (لا أطيقها)|المرة الماضية أكل الجميع إلا أنا|هذه فطيرة وليست كعكة|لذيذ! هل ما زالت صالحة؟ اليوم الخميس
+do you like my new haircut?|I LOVE IT!!! (I don't)|You said nothing about mine in March|It'll look better in a month|Just saw this! Has it grown back?
+tu aimes ma nouvelle coupe ?|J'ADORE !!! (non)|Tu n'as rien dit sur la mienne en mars|Ça ira mieux dans un mois|Je vois ça maintenant ! Ça a repoussé ?
+ما رأيك في قصة شعري الجديدة؟|رائعة جدا!!! (ليست كذلك)|لم أسمع منك كلمة عن قصتي في مارس|ستصبح أجمل بعد شهر|رأيت الرسالة الآن! هل طال من جديد؟
 @pral chat
 sorry about yesterday|No, I'M sorry!!! For everything!|Yesterday? Let's start with 2021|Thank you. I was right|What happened? I got there at the end
 pardon pour hier|Non, pardon à toi !!! Pour tout !|Hier ? Commençons par 2021|Merci. J'avais raison|Il s'est passé quoi ? J'ai raté le début
 أعتذر عما حدث أمس|لا، السماح منك!!! على كل شيء!|أمس؟ لنبدأ من 2021|شكرا. كنت على حق|ماذا حدث؟ وصلت في النهاية
+@pral chat
+i'm getting back with my ex|I'm so happy for you!!! (I'm not)|The one who made you cry on your birthday?|I said you would. In June|Wait. You'd broken up?
+je me remets avec mon ex|Trop bien pour vous !!! (non)|L'ex qui t'a fait pleurer à ton anniversaire ?|Je l'avais dit. En juin|Attends. C'était fini ?
+سأعود إلى الإكس|فرحت لك جدا!!! (لم أفرح)|الذي أبكاك يوم عيد ميلادك؟|قلت لك ذلك في يونيو|لحظة، هل انفصلتما؟
+@pral chat
+can i have my hoodie back?|Of course!!! (I sleep in it)|When I get my charger back|You said "keep it". I have the message|I was about to bring it! Last winter
+tu peux me rendre mon sweat ?|Bien sûr !!! (je dors avec)|Quand tu me rendras mon chargeur|Tu avais dit « garde-le ». J'ai le message|J'allais te le ramener ! L'hiver dernier
+ممكن ترجع لي كنزتي؟|طبعا!!! (أنام بها)|عندما يرجع لي الشاحن|قلت لي «احتفظ بها»، والرسالة عندي|كنت سأعيدها! في الشتاء الماضي
 @gpma chat
-i got the job!!|*Seen. Happy for you, in silence|YES!!! I'll bake for the whole office!|That was my energy|I said so in April
-j'ai eu le poste !!|*Vu. Bravo, en silence|OUI !!! Je fais des gâteaux pour tout le bureau !|C'est grâce à mon énergie|Je l'avais dit en avril
-حصلت على الوظيفة!!|*قُرئت. فرحت لك في صمت|نعم!!! سأحضر الحلوى لكل المكتب!|هذا بفضل طاقتي|قلت ذلك في أبريل
-@gpma chat
-are you mad at me?|*Seen at 14:02|Never!!! (a little)|I'm too busy being adored|No. But you were wrong
-tu m'en veux ?|*Vu à 14 h 02|Jamais !!! (un peu)|Pas le temps, on m'adore|Non. Mais tu avais tort
-هل أزعجتك؟|*قُرئت الساعة 14:02|أبدا!!! (قليلا)|لا وقت عندي، المعجبون كثر|لا. لكنك كنت على خطأ
+are you mad at me?|*Seen. Silent since Monday|Never!!! (a little)|No, I'm just in my own film today|No. But you were wrong
+tu m'en veux ?|*Vu. Silence depuis lundi|Jamais !!! (un peu)|Non, je suis dans mon film aujourd'hui|Non. Mais tu avais tort
+هل أنت غاضب مني؟|*قُرئت. صمت منذ الاثنين|أبدا!!! (قليلا)|لا، أنا اليوم أعيش في فيلمي|لا. لكنك كنت على خطأ
 @gpma chat
 can i call you?|*3 missed calls|Any time!!! (it's 3 a.m.)|Yes! I have so much to tell you about me|That could have been a text
 je peux t'appeler ?|*3 appels manqués|Quand tu veux !!! (il est 3 h du matin)|Oui ! J'ai tant à te raconter sur moi|Un message aurait suffi
 ممكن أتصل بك؟|*3 مكالمات فائتة|في أي وقت!!! (الساعة 3 صباحا)|نعم! عندي الكثير لأحكيه عن نفسي|كانت رسالة تكفي
+@gpma chat
+i think i like you|*Seen. Phone in a drawer|Me too!!! (I panicked)|It took you long enough|I know. Since October
+je crois que tu me plais|*Vu. Téléphone dans un tiroir|Toi aussi !!! (j'ai paniqué)|Tu en as mis, du temps|Je sais. Depuis octobre
+أظن أنني معجب بك|*قُرئت. الهاتف في الدرج|وأنا أيضا!!! (ارتبكت)|أخيرا. تأخرت كثيرا|أعرف ذلك منذ أكتوبر
+@gpma chat
+i'm at your door. i've been crying|*Lights off|Come in!!! Soup? Blanket? My bed?|Me too! OK, you first|It's your ex, isn't it. I did say
+je suis devant chez toi. j'ai pleuré|*Lumière éteinte|Entre !!! Une soupe ? Un plaid ? Mon lit ?|Moi aussi ! Bon, toi d'abord|C'est ton ex, hein. J'avais prévenu
+أنا أمام بيتك. كنت أبكي|*أُطفئ الضوء|ادخل!!! حساء؟ بطانية؟ سريري؟|وأنا أيضا! حسنا، ابدأ أنت|الإكس، أليس كذلك؟ حذرتك منه
 @orcl chat
-we need to change the date|Is it because of me?|Again. That's change number 3|No. The calendar is closed|There was a date?
-il faut changer la date|C'est à cause de moi ?|Encore. C'est le changement n° 3|Non. Le calendrier est fermé|Il y avait une date ?
-يجب أن نغير الموعد|هل هذا بسببي؟|مرة أخرى. هذا التغيير رقم 3|لا. الجدول مغلق|كان هناك موعد؟
+running 10 min late, sorry!|Are you ok?? Which hospital?|That's the 4th time since June|I told you to take the earlier bus|No stress, I haven't left either
+j'ai 10 min de retard, pardon !|Ça va ?? Quel hôpital ?|C'est la 4e fois depuis juin|Je t'avais dit de prendre le bus d'avant|Tranquille, je ne suis pas en route non plus
+سأتأخر 10 دقائق، عذرا!|هل كل شيء بخير؟؟ أي مستشفى؟|هذه المرة الرابعة منذ يونيو|قلت لك أن تأخذ الحافلة السابقة|لا مشكلة، أنا أيضا لم أخرج بعد
 @orcl chat
-guess what happened|Who's hurt??|You lost my jacket again|Three bullet points, please|Is this still about last week?
-devine ce qui s'est passé|Il y a des blessés ??|Tu as encore perdu ma veste|En trois points, s'il te plaît|C'est encore l'histoire de la semaine dernière ?
-احزر ماذا حدث|من أصيب؟؟|ضاعت سترتي عندك مرة أخرى|في ثلاث نقاط من فضلك|هل هذه قصة الأسبوع الماضي؟
+we need to talk about us|I knew it. I've known since Sunday|Good. Let's start with August|Tomorrow, 18:00. I'll go first|About us? Sorry, I just woke up
+il faut qu'on parle de nous|Je le savais. Je le sens depuis dimanche|Parfait. Commençons par août|Demain, 18 h. Je commence|De nous ? Pardon, je me réveille
+يجب أن نتكلم عن علاقتنا|كنت أعرف. أشعر بذلك منذ الأحد|جيد. لنبدأ من أغسطس|غدا الساعة 18:00. وأنا أبدأ|علاقتنا؟ عذرا، استيقظت للتو
 @orcl chat
-i'm outside your door|Why?? What did I do??|Like when you left me in the rain?|You're 4 minutes early. Wait there|NOW? I'm not home yet
-je suis devant ta porte|Pourquoi ?? J'ai fait quoi ??|Comme la fois où j'attendais sous la pluie ?|4 minutes d'avance. Attends là|MAINTENANT ? Je ne suis pas encore chez moi
-أنا أمام باب بيتك|لماذا؟؟ ماذا فعلت؟؟|مثل يوم تركتني تحت المطر؟|قبل الموعد بأربع دقائق. الانتظار هناك|الآن؟ لم أصل إلى البيت بعد
+i told my mum about you|what did you tell her?? everything??|Even what you did to me in June?|Good. When do I meet her? What does she eat?|Nice! Warn her that I'm never on time
+j'ai parlé de toi à ma mère|tu lui as dit quoi ?? tout ??|Même ce que tu m'as fait en juin ?|Bien. Je la vois quand ? Elle mange quoi ?|Super ! Préviens-la pour mes retards
+أخبرت أمي عنك|ماذا قلت لها؟؟ كل شيء؟؟|حتى ما فعلته بي في يونيو؟|جيد. متى أقابلها؟ وماذا تأكل؟|جميل! أخبرها أنني أتأخر دائما
+@orcl chat
+i had a dream about you|Was I dead?|I hope I was still angry with you|Send me the summary|Me too! I'm still in bed
+j'ai rêvé de toi|Je mourais à la fin ?|J'espère que je t'en voulais encore|Envoie le résumé|Moi aussi ! Je suis encore au lit
+حلمت بك|هل كنت ميتا؟|أتمنى أنني كنت ما زلت غاضبا منك|أرسل لي الملخص|وأنا أيضا! ما زلت في السرير
 @gaol chat
-did you finish the book i lent you?|*Seen. Book never found|Yes. The ending makes no sense|Yes! There's a tiny fold on page 12. Forgive me|Nearly! I'm on page 4
-tu as fini le livre que je t'ai prêté ?|*Vu. Livre jamais retrouvé|Oui. La fin n'a aucun sens|Oui ! Il y a un petit pli page 12. Pardonne-moi|Presque ! J'en suis à la page 4
-هل أنهيت الكتاب الذي أعرتك إياه؟|*قُرئت. الكتاب مفقود|نعم. النهاية غير منطقية|نعم! هناك ثنية صغيرة في الصفحة 12. سامحني|تقريبا! أنا في الصفحة 4
+did you get my message?|*Seen at 14:02|Yes. I disagree with it|Yes! Sorry! Are you angry? You sound angry|Which one? March or April?
+tu as eu mon message ?|*Vu à 14 h 02|Oui. Je ne suis pas d'accord|Oui ! Pardon ! Tu m'en veux ? On dirait que oui|Lequel ? Mars ou avril ?
+هل وصلتك رسالتي؟|*قُرئت الساعة 14:02|نعم. ولا أتفق معها|نعم! عذرا! هل أنت بخير؟ أحس بغضب في كلامك|أي واحدة؟ مارس أم أبريل؟
 @gaol chat
-are you asleep?|*Seen at 3:14|If I were, I couldn't answer|No. I'm thinking about 2016|Good morning! Yes, I was
-tu dors ?|*Vu à 3 h 14|Si je dormais, je ne répondrais pas|Non. Je pense à 2016|Bonjour ! Oui, je dormais
-هل نمت؟|*قُرئت الساعة 3:14|لو نمت لما أجبتك|لا. أفكر في 2016|صباح الخير! نعم، نمت
+are you asleep?|*Seen at 3:14|If I were, I couldn't answer|No. Do you think people like me?|Good morning! Yes, I was
+tu dors ?|*Vu à 3 h 14|Si je dormais, je ne répondrais pas|Non. Tu crois que les gens m'aiment bien ?|Bonjour ! Oui, je dormais
+هل نمت؟|*قُرئت الساعة 3:14|لو نمت لما أجبتك|لا. هل تظن أن الناس يحبونني؟|صباح الخير! نعم، نمت
 @gaol chat
-what do you want for dinner?|*Seen. Already ate|Not pasta. We've discussed pasta|What do YOU want me to want?|Dinner? I've just had breakfast
-tu veux manger quoi ce soir ?|*Vu. Dîner déjà pris|Pas des pâtes. On a déjà débattu des pâtes|Tu veux que je veuille quoi ?|Ce soir ? Je finis mon petit-déjeuner
-ماذا تريد على العشاء؟|*قُرئت. أكلت بالفعل|ليس المعكرونة. ناقشنا هذا من قبل|ماذا تريدني أن أريد؟|العشاء؟ أنهيت الفطور للتو
+you never tell me anything|*Seen at 14:02|Not true. I told you on Tuesday|What do you already know?|I was going to. After the summer
+tu ne me dis jamais rien|*Vu à 14 h 02|Faux. Je te l'ai dit mardi|Tu sais quoi, déjà ?|J'allais le faire. Après l'été
+أنت لا تخبرني بأي شيء|*قُرئت الساعة 14:02|غير صحيح. أخبرتك يوم الثلاثاء|ماذا تعرف حتى الآن؟|كنت سأخبرك بعد الصيف
+@gaol chat
+do you still talk to your ex?|*Seen. Going offline|Define "talk"|No! Once. It was a like. By accident. Sorry|I still haven't answered their last text
+tu parles encore à ton ex ?|*Vu. Hors ligne|Définis « parler »|Non ! Une fois. Un like. Par erreur. Pardon|Je n'ai pas encore répondu à son dernier message
+هل ما زلت تكلم الإكس؟|*قُرئت. غير متصل|ماذا تقصد بكلمة «تكلم»؟|لا! مرة واحدة. إعجاب. بالخطأ. سامحني|لم أرد على رسالته الأخيرة بعد
 @grml chat
-happy birthday!!|*Seen. Will say thanks in spring|At 16:40. Interesting|Thank you! It lasts all month|Thanks! Oh, and happy birthday to you. For May
-joyeux anniversaire !!|*Vu. Merci prévu au printemps|À 16 h 40. Intéressant|Merci ! Ça dure tout le mois|Merci ! Ah, et bon anniversaire à toi. Pour mai
-عيد ميلاد سعيد!!|*قُرئت. الشكر في الربيع|الساعة 16:40. مثير للاهتمام|شكرا! الاحتفال طوال الشهر|شكرا! وعيد ميلاد سعيد لك أيضا. عن شهر مايو
-@grml chat
-did you see my story?|*Story seen. Message ignored|Yes. I saw who was there. Without me|Did you see MINE?|It's gone. Can you post it again?
-tu as vu ma story ?|*Story vue. Message ignoré|Oui. J'ai vu qui était là. Sans moi|Et toi, tu as vu LA MIENNE ?|Elle a disparu. Tu peux la remettre ?
-هل رأيت قصتي؟|*شوهدت القصة، وتم تجاهل الرسالة|نعم. رأيت من كان هناك. بدوني|وهل رأيت قصتي أنا؟|اختفت. ممكن تنشرها من جديد؟
+happy birthday!!|*Seen. Will say thanks in spring|At 23:40. Interesting|Thank you! It lasts all month|Thanks! Oh, and happy birthday to you. For May
+joyeux anniversaire !!|*Vu. Merci prévu au printemps|À 23 h 40. Intéressant|Merci ! Ça dure tout le mois|Merci ! Ah, et bon anniversaire à toi. Pour mai
+عيد ميلاد سعيد!!|*قُرئت. الشكر في الربيع|الساعة 23:40. مثير للاهتمام|شكرا! الاحتفال طوال الشهر|شكرا! وعيد ميلاد سعيد لك أيضا. عن شهر مايو
 @grml chat
 long time no see!|*Seen. That was the plan|214 days. I counted|You must have so many questions for me|I was just about to write! In 2023
 ça fait longtemps !|*Vu. C'était le but|214 jours. J'ai compté|Tu dois avoir plein de questions sur moi|J'allais t'écrire ! En 2023
 من زمان لم نلتق!|*قُرئت. هذه كانت الخطة|214 يوما. حسبتها|عندك بالتأكيد أسئلة كثيرة عني|كنت سأراسلك! في 2023
 @grml chat
-look at this photo of us!|*Seen at 14:02|That's the day you forgot my coffee|I look incredible. Who's that next to me?|Nice! When is the trip? Oh. That WAS the trip
-regarde cette photo de nous !|*Vu à 14 h 02|C'est le jour où tu as oublié mon café|Je suis sublime. C'est qui à côté ?|Super ! C'est quand, le voyage ? Ah. C'était ça
-انظر إلى صورتنا هذه!|*قُرئت الساعة 14:02|هذا يوم نسيت قهوتي|ما أجملني! من هذا بجانبي؟|جميل! متى الرحلة؟ آه، كانت هذه هي الرحلة
+did you see my story?|*Story seen. Message ignored|Yes. I saw who was there. Without me|Did you see MINE?|It's gone. Can you post it again?
+tu as vu ma story ?|*Story vue. Message ignoré|Oui. J'ai vu qui était là. Sans moi|Et toi, tu as vu LA MIENNE ?|Elle a disparu. Tu peux la remettre ?
+هل رأيت قصتي؟|*شوهدت القصة، وتم تجاهل الرسالة|نعم. رأيت من كان هناك. بدوني|وهل رأيت قصتي أنا؟|اختفت. ممكن تنشرها من جديد؟
+@grml chat
+i miss us|*Seen. Airplane mode|Which part? The lie or my birthday?|I'd miss me too|Us? Did something happen?
+nous deux, ça me manque|*Vu. Mode avion|Quelle partie ? Le mensonge ou mon anniversaire ?|Je me manquerais aussi, à ta place|Nous ? Il s'est passé quelque chose ?
+اشتقت إلى أيامنا|*قُرئت. وضع الطيران|أي جزء؟ الكذبة أم عيد ميلادي؟|لو كنت مكانك لاشتقت إلي أيضا|أيامنا؟ هل حدث شيء؟
 @opca chat
-can you keep a secret?|Is it about me?|Yes!!! (I already carry 14)|Yes. I'll file it|I already know. I guessed
-tu sais garder un secret ?|Ça parle de moi ?|Oui !!! (j'en porte déjà 14)|Oui. Je le classe|Je sais déjà. J'ai deviné
-هل تحفظ السر؟|هل هو عني؟|نعم!!! (عندي 14 سرا بالفعل)|نعم. سأضعه في الملف|أعرفه بالفعل. خمنته
+can you keep a secret?|Is it about me?|Yes!!! (I already carry 14)|Who else knows? Let's keep it that way|I already know. I guessed
+tu sais garder un secret ?|Ça parle de moi ?|Oui !!! (j'en porte déjà 14)|Qui d'autre est au courant ? On en reste là|Je sais déjà. J'ai deviné
+هل تحفظ السر؟|هل هو عني؟|نعم!!! (عندي 14 سرا بالفعل)|من يعرف غيري؟ لنكتف بهذا العدد|أعرفه بالفعل. خمنته
 @opca chat
-what do you think of my outfit? be honest|First, how are you feeling today?|10/10!!! WOW!!!|Change the shoes. And the rest|Stripes with checks. No. It's science
-tu penses quoi de ma tenue ? sois honnête|D'abord, comment tu te sens aujourd'hui ?|10/10 !!! WAOUH !!!|Change les chaussures. Et le reste|Rayures et carreaux. Non. C'est scientifique
-ما رأيك في ملابسي؟ بصراحة|أولا، كيف مزاجك اليوم؟|10/10!!! رائع!!!|تغيير الحذاء. والباقي أيضا|خطوط مع مربعات؟ لا. هذا علم
+what do you think of my outfit? be honest|First, how are you feeling today?|10/10!!! WOW!!!|Change the shoes. And the top|You asked for honest. Sit down
+tu penses quoi de ma tenue ? sois honnête|D'abord, comment tu te sens aujourd'hui ?|10/10 !!! WAOUH !!!|Change les chaussures. Et le haut|Tu as dit honnête. Assieds-toi
+ما رأيك في ملابسي؟ بصراحة|أولا، كيف مزاجك اليوم؟|10/10!!! رائع!!!|غير الحذاء. والقميص أيضا|طلبت الصراحة؟ اجلس أولا
 @opca chat
-the wifi is broken|Was it me? I watched one video|I'll come and fix it!!! (I can't)|Off, 30 seconds, on. Report back|It's not the wifi, it's the router
-le wifi est cassé|C'est moi ? J'ai regardé une seule vidéo|Je viens réparer !!! (je ne sais pas faire)|Éteins, 30 secondes, rallume. Fais-moi un rapport|Ce n'est pas le wifi, c'est la box
-الواي فاي معطل|هل أنا السبب؟ شاهدت فيديو واحدا|سآتي لإصلاحه!!! (لا أعرف كيف)|إطفاء، 30 ثانية، تشغيل. ثم تقرير|ليس الواي فاي، بل جهاز الراوتر
+ok.|ok?? why the full stop??|ok!!! love you!!! all good!!!|Is that a yes or a no?|So you agree with me
+ok.|ok ?? pourquoi le point ??|ok !!! bisous !!! tout va bien !!!|C'est un oui ou un non ?|Donc tu es d'accord avec moi
+طيب.|طيب؟؟ لماذا النقطة؟؟|طيب!!! أحبك!!! كل شيء تمام!!!|هل هذه نعم أم لا؟|إذن أنت تتفق معي
+@opca chat
+my parents want to meet you|Why? What did you tell them?|I'd love to!!! (I'd rather not)|What can't I say in front of them?|I told you they would
+mes parents veulent te rencontrer|Pourquoi ? Tu leur as dit quoi ?|Avec plaisir !!! (non)|Je ne dois pas parler de quoi ?|Je te l'avais dit
+أهلي يريدون أن يتعرفوا عليك|لماذا؟ ماذا قلت لهم؟|بكل سرور!!! (لا أريد)|ما الذي يجب ألا أقوله أمامهم؟|قلت لك إنهم سيطلبون ذلك
 @mpcr chat
-what should i wear tonight?|Anything. They'll be looking at me|My new jacket! Keep it!!!|Black. 19:30. I'll inspect you at the door|My jumper. The one you never gave back
-je mets quoi ce soir ?|N'importe. C'est moi qu'on va regarder|Ma veste neuve ! Garde-la !!!|Du noir. 19 h 30. Inspection à la porte|Mon pull. Celui que tu n'as jamais rendu
-ماذا ألبس الليلة؟|أي شيء. الأنظار ستكون علي أنا|سترتي الجديدة! هدية لك!!!|الأسود. 19:30. والتفتيش عند الباب|كنزتي. تلك التي لم ترجع أبدا
+can i bring a friend?|Do they know who I am?|Bring ten!!! (I have four chairs)|Who? For how long?|The one who ignored me last time?
+je peux venir avec quelqu'un ?|Cette personne sait qui je suis ?|Viens à dix !!! (j'ai quatre chaises)|Qui ? Pour combien de temps ?|La personne qui m'a ignoré la dernière fois ?
+ممكن أحضر معي أحدا؟|هل يعرف من أنا؟|عشرة أشخاص لو أردت!!! (عندي أربعة كراسي)|من؟ وكم سيبقى؟|ذلك الذي تجاهلني آخر مرة؟
 @mpcr chat
-can i bring a friend?|Do they know who I am?|Bring ten!!! (I have four chairs)|Name, diet, arrival time?|The one who broke my lamp?
-je peux venir avec quelqu'un ?|Cette personne sait qui je suis ?|Viens à dix !!! (j'ai quatre chaises)|Nom, allergies, heure d'arrivée ?|La personne qui a cassé ma lampe ?
-ممكن أحضر معي أحدا؟|هل يعرف من أنا؟|عشرة أشخاص لو أردت!!! (عندي أربعة كراسي)|الاسم والحساسية ووقت الوصول؟|ذلك الذي كسر المصباح عندي؟
+don't tell anyone, but we broke up|This is just like my breakup. So:|I'm coming!!! I've cancelled everything|Block, shower, sleep. In that order|Good. I never forgave them for your birthday
+ne le dis à personne, mais c'est fini entre nous|C'est exactement comme ma rupture. Alors :|J'arrive !!! J'ai tout annulé|Tu bloques, tu te douches, tu dors. Dans cet ordre|Tant mieux. Je n'ai jamais pardonné ton anniversaire
+لا تخبر أحدا، لكننا انفصلنا|هذا يشبه انفصالي تماما. اسمع:|أنا قادم!!! ألغيت كل شيء|حظر ثم دش ثم نوم. بهذا الترتيب|جيد. لم أسامحه على ما فعله في عيد ميلادك
 @mpcr chat
-i'm getting a cat!|Name it after me|I'll look after it every weekend!!!|Vet, litter, insurance. List attached|When I wanted one, you said no
-je vais prendre un chat !|Donne-lui mon prénom|Je le garde tous les week-ends !!!|Véto, litière, assurance. Liste ci-jointe|Quand j'en voulais un, tu as dit non
-سأربي قطة!|سمّها على اسمي|سأعتني بها كل عطلة أسبوع!!!|البيطري والرمل والتأمين. القائمة مرفقة|عندما أردت واحدة قلت لي لا
+i saw your ex today|Did they ask about me?|Aw! Say hi!!! (don't say hi)|Where? With who? What time?|Were they wearing my jumper?
+j'ai vu ton ex aujourd'hui|On t'a parlé de moi ?|Oh ! Passe le bonjour !!! (non)|Où ? Avec qui ? À quelle heure ?|Avec mon pull sur le dos ?
+رأيت الإكس اليوم|هل سأل عني؟|سلم عليه!!! (لا تسلم عليه)|أين؟ مع من؟ أي ساعة؟|هل كان يلبس كنزتي؟
+@mpcr chat
+i feel like you don't listen to me|That's crazy, I feel that all the time too|You're right!!! Always!!! Sorry!!!|Go on. You have my full attention until 20:00|You said that in May as well
+j'ai l'impression que tu ne m'écoutes pas|C'est fou, moi aussi je ressens ça|Tu as raison !!! Toujours !!! Pardon !!!|Vas-y. Je t'écoute jusqu'à 20 h|Tu as déjà dit ça en mai
+أشعر أنك لا تسمعني|غريب، وأنا أيضا أشعر بهذا دائما|معك حق!!! دائما!!! سامحني!!!|تفضل. كلي آذان حتى الساعة 20:00|قلت هذا في مايو أيضا
 `;
 const CONFS=`
-g|I have left a party without saying goodbye.|J'ai déjà quitté une fête sans dire au revoir.|غادرت حفلة دون أن أودع أحدا.
-g|I have said "just saw this" about a text I read straight away.|J'ai déjà écrit « je viens de voir » alors que j'avais lu tout de suite.|كتبت «رأيتها الآن» عن رسالة قرأتها فورا.
-g|I have muted a group chat in under a minute.|J'ai déjà mis un groupe en silencieux en moins d'une minute.|كتمت مجموعة في أقل من دقيقة.
-g|I have stayed very quiet at home while someone rang the bell.|J'ai déjà fait le silence total chez moi pendant qu'on sonnait.|بقيت في صمت تام في البيت بينما كان الجرس يرن.
-o|I have reread a text after sending it, looking for a problem.|J'ai déjà relu un message envoyé pour y chercher un problème.|أعدت قراءة رسالة بعد إرسالها بحثا عن مشكلة.
-o|I have checked three times that the door was locked.|J'ai déjà vérifié trois fois que la porte était fermée.|تأكدت ثلاث مرات من أن الباب مغلق.
-o|I have looked up a symptom at 2 a.m.|J'ai déjà cherché un symptôme sur internet à 2 h du matin.|بحثت عن أعراض مرض الساعة 2 صباحا.
-o|I still think about a wave that nobody returned.|Je pense encore à un « salut » resté sans réponse.|ما زلت أفكر في تحية لم يرد عليها أحد.
-m|I have imagined my own TV interview.|J'ai déjà imaginé mon interview à la télé.|تخيلت مقابلتي على التلفاز.
+g|I have answered someone in my head and never for real.|J'ai déjà répondu dans ma tête, et jamais pour de vrai.|رددت على شخص في خيالي فقط ولم أرد فعلا.
+g|I have watched a call ring out, then texted "you called?"|J'ai déjà laissé sonner, puis écrit « tu m'as appelé ? »|تركت الهاتف يرن ثم كتبت «هل اتصلت؟».
+g|I have disappeared on someone who did nothing wrong.|J'ai déjà disparu alors que l'autre n'avait rien fait de mal.|اختفيت من حياة شخص لم يخطئ معي.
+g|I read messages from the notification so nobody knows.|Je lis les messages dans la notification pour que ça ne se voie pas.|أقرأ الرسائل من الإشعارات حتى لا يعرف أحد.
+g|I have felt relieved when someone I love cancelled.|Ça m'a déjà soulagé que quelqu'un que j'aime annule.|ارتحت عندما ألغى شخص أحبه موعدنا.
+o|I have checked when someone was last online. Today.|J'ai vérifié la dernière connexion de quelqu'un. Aujourd'hui.|تفقدت آخر ظهور لشخص ما. اليوم.
+o|I have written a whole paragraph, then sent "ok".|J'ai déjà écrit un long message, puis envoyé « ok ».|كتبت رسالة طويلة ثم أرسلت «طيب» فقط.
+o|I have asked "are you mad at me?" this month.|J'ai demandé « tu m'en veux ? » ce mois-ci.|سألت «هل أنت غاضب مني؟» هذا الشهر.
+o|I have asked three friends to analyse one text.|J'ai déjà fait analyser un seul message par trois potes.|طلبت من ثلاثة أصدقاء تحليل رسالة واحدة.
+o|I still go red about something from years ago.|J'ai encore honte d'un truc qui date d'il y a des années.|ما زلت أخجل من موقف مر عليه سنوات.
+m|I have posted a story for one single person.|J'ai déjà posté une story pour une seule personne.|نشرت قصة من أجل شخص واحد فقط.
+m|I have imagined who would cry at my funeral.|J'ai déjà imaginé qui pleurerait à mon enterrement.|تخيلت من سيبكي في جنازتي.
+m|A friend told me their problem. We ended up on mine.|On m'a confié un problème. On a fini par parler du mien.|حكى لي صديق مشكلته، وانتهى بنا الحديث عن مشكلتي.
 m|I have looked in the mirror while crying.|J'ai déjà regardé le miroir en pleurant.|نظرت إلى المرآة وأنا أبكي.
-m|I have walked in the rain as if it were a music video.|J'ai déjà marché sous la pluie comme dans un clip.|مشيت تحت المطر كأنني في فيديو كليب.
-m|In a group photo, I zoom in on myself first.|Sur une photo de groupe, je zoome d'abord sur moi.|في الصور الجماعية، أكبّر صورتي أنا أولا.
-c|I have rewritten someone else's list.|J'ai déjà réécrit la liste de quelqu'un d'autre.|أعدت كتابة قائمة تخص غيري.
-c|I have planned a "spontaneous" trip.|J'ai déjà planifié un voyage « spontané ».|خططت لرحلة «عفوية».
-c|I have rearranged the dishwasher after someone.|J'ai déjà réorganisé le lave-vaisselle après quelqu'un.|أعدت ترتيب الصحون بعد شخص آخر.
-c|I have given driving directions from the back seat.|J'ai déjà dirigé la voiture depuis la banquette arrière.|أعطيت تعليمات القيادة من المقعد الخلفي.
-p|I have laughed at a joke I didn't understand.|J'ai déjà ri d'une blague que je n'avais pas comprise.|ضحكت على نكتة لم أفهمها.
-p|I have told the hairdresser "I love it" and cried outside.|J'ai déjà dit « j'adore » chez le coiffeur, puis pleuré dehors.|قلت للحلاق «رائع» ثم بكيت في الخارج.
-p|I have said yes to a plan, hoping it would be cancelled.|J'ai déjà dit oui à une sortie en espérant qu'elle soit annulée.|وافقت على موعد وأنا أتمنى أن يُلغى.
-p|I have apologised to a piece of furniture.|J'ai déjà dit pardon à un meuble.|اعتذرت مرة لقطعة أثاث.
-r|I have kept a screenshot "just in case".|J'ai déjà gardé une capture d'écran « au cas où ».|احتفظت بلقطة شاشة «للاحتياط».
-r|I have brought up something from over a year ago.|J'ai déjà ressorti une histoire vieille de plus d'un an.|ذكّرت شخصا بأمر مر عليه أكثر من سنة.
-r|I have waited for the other person to say sorry first.|J'ai déjà attendu que l'autre s'excuse en premier.|انتظرت أن يعتذر الطرف الآخر أولا.
-r|I have stopped texting just to see who would write first.|J'ai déjà arrêté d'écrire pour voir qui écrirait en premier.|توقفت عن المراسلة لأرى من سيكتب أولا.
-a|I have said "I told you so" this month.|J'ai dit « je te l'avais dit » ce mois-ci.|قلت «ألم أقل لك؟» هذا الشهر.
-a|I have corrected someone's spelling in a text.|J'ai déjà corrigé une faute dans le message de quelqu'un.|صححت خطأ إملائيا في رسالة شخص آخر.
+m|I zoom in on myself first. Every photo.|Je zoome d'abord sur moi. Sur chaque photo.|أكبّر صورتي أنا أولا. في كل صورة.
+c|I said "you choose", then hated what they chose.|J'ai dit « choisis », puis j'ai détesté le choix.|قلت «اختر أنت» ثم لم يعجبني الاختيار.
+c|I have tried to fix someone I was in love with.|J'ai déjà essayé de réparer quelqu'un que j'aimais.|حاولت إصلاح شخص كنت أحبه.
+c|I have a plan for someone else's life.|J'ai un plan pour la vie de quelqu'un d'autre.|عندي خطة لحياة شخص آخر.
+c|I said "leave it, I'll do it" this week.|J'ai dit « laisse, je vais le faire » cette semaine.|قلت «اتركها، سأفعلها أنا» هذا الأسبوع.
+c|I get angry when nobody helps. I don't let them help.|Je râle qu'on ne m'aide pas. Mais je ne laisse personne m'aider.|أغضب لأن لا أحد يساعدني، ولا أترك أحدا يساعدني.
+p|I have stayed with someone because leaving felt rude.|J'ai déjà continué une relation parce que je n'osais pas partir.|بقيت مع شخص لأنني لم أجرؤ على الرحيل.
+p|I have laughed at a joke that hurt me.|J'ai déjà ri d'une blague qui m'a fait mal.|ضحكت على نكتة جرحتني.
+p|I have said sorry to someone who hurt me.|J'ai déjà demandé pardon à quelqu'un qui m'avait blessé.|اعتذرت لشخص هو الذي جرحني.
+p|I have said "me too" and didn't mean it.|J'ai déjà dit « moi aussi » sans le penser.|قلت «وأنا أيضا» ولم أكن أعنيها.
+p|Nobody close to me knows I'm tired of helping.|Personne autour de moi ne sait que j'en ai marre d'aider.|لا أحد حولي يعرف أنني تعبت من المساعدة.
+r|I have screenshots of someone I no longer talk to.|J'ai des captures de quelqu'un à qui je ne parle plus.|عندي لقطات شاشة من شخص لم أعد أكلمه.
+r|I said "it's fine". It still isn't.|J'ai dit « c'est bon ». Ça ne l'est toujours pas.|قلت «لا بأس»، وما زال هناك بأس.
+r|I was a little happy when my ex's new love ended.|La rupture de mon ex m'a fait un peu plaisir.|فرحت قليلا عندما فشلت علاقة الإكس الجديدة.
+r|I have stopped writing to see who'd write first.|J'ai déjà arrêté d'écrire pour voir qui écrirait en premier.|توقفت عن المراسلة لأرى من سيكتب أولا.
+r|I can quote something cruel said to me years ago.|Je peux citer mot pour mot une méchanceté d'il y a des années.|أحفظ بالحرف كلاما جارحا قيل لي قبل سنوات.
 a|I have kept arguing after I realised I was wrong.|J'ai déjà continué un débat en sachant que j'avais tort.|واصلت النقاش بعد أن عرفت أنني على خطأ.
-a|I have answered a question that wasn't for me.|J'ai déjà répondu à une question qui n'était pas pour moi.|أجبت عن سؤال لم يكن موجها إلي.
-l|I have blamed traffic when there was none.|J'ai déjà accusé des bouchons qui n'existaient pas.|ألقيت اللوم على زحمة سير غير موجودة.
-l|I have missed a train I could still see.|J'ai déjà raté un train que je voyais encore.|فاتني قطار وأنا أراه أمامي.
-l|I have wrapped a present on the way to the party.|J'ai déjà emballé un cadeau sur le chemin de la fête.|غلفت هدية وأنا في الطريق إلى الحفلة.
-l|I have snoozed an alarm more than five times.|J'ai déjà repoussé un réveil plus de cinq fois.|أجلت المنبه أكثر من خمس مرات.
+a|I have said "I told you so" to someone who was crying.|J'ai déjà dit « je te l'avais dit » à quelqu'un qui pleurait.|قلت «ألم أقل لك؟» لشخص كان يبكي.
+a|My last apology had a "but" in it.|Dans mes dernières excuses, il y avait un « mais ».|كان في آخر اعتذار لي كلمة «لكن».
+a|I have scrolled back months to prove a point.|J'ai déjà remonté des mois de messages pour prouver un truc.|عدت إلى رسائل قبل شهور لأثبت أنني على حق.
+a|I have ruined a nice evening over a detail.|J'ai déjà gâché une belle soirée pour un détail.|أفسدت سهرة جميلة بسبب تفصيل صغير.
+l|I have said "leaving now" from my bed.|J'ai déjà dit « je pars » depuis mon lit.|قلت «خرجت الآن» وأنا في السرير.
+l|I answered so late that it no longer mattered.|J'ai déjà répondu si tard que ça ne servait plus à rien.|رددت بعد فوات الأوان ولم يعد الرد مهما.
+l|I told someone how I felt when it was too late.|J'ai déjà avoué mes sentiments trop tard.|اعترفت بمشاعري بعد فوات الأوان.
+l|I have missed a moment that mattered to someone I love.|J'ai déjà raté un moment important pour quelqu'un que j'aime.|فاتتني لحظة مهمة لشخص أحبه.
+l|I owe someone a reply from last month.|Je dois une réponse à quelqu'un depuis le mois dernier.|ما زلت مدينا لشخص برد منذ الشهر الماضي.
 `;
 // Sliders: cut = where "overthinker", "late" and "ghost" begin. from = first clock time in minutes, or list = the named stops.
 window.SLIDES=[
@@ -330,10 +446,8 @@ window.BUTTONS=[{en:B('en'),fr:B('fr'),ar:B('ar')},
 
 // ---- put everything together ----
 const nb=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»?!:])/g,'\u00a0$1').replace(/(\d) h\b/g,'$1\u00a0h');
-CHATS.forEach(q=>q.chat=1);
-const fresh=PACK.trim().split(/^@/m).filter(Boolean).map(b=>{const[h,en,fr,ar]=b.trim().split('\n'),[k,chat]=h.split(' ');const q=[k,en.split('|'),nb(fr).split('|'),ar.split('|')];if(chat)q.chat=1;return q});
-window.ALL=[...QS,...CHATS,...fresh];
-for(const l in CONF)for(const k in CONF[l])CONF[l][k]=[CONF[l][k]];
+window.ALL=PACK.trim().split(/^@/m).filter(Boolean).map(b=>{const[h,en,fr,ar]=b.trim().split('\n'),[k,chat]=h.split(' ');const q=[k,en.split('|'),nb(fr).split('|'),ar.split('|')];if(chat)q.chat=1;return q});
+window.CONF={};for(const l of['en','fr','ar']){CONF[l]={};for(const k in COLOR)CONF[l][k]=[]}
 CONFS.trim().split('\n').forEach(r=>{const[k,en,fr,ar]=r.split('|');CONF.en[k].push(en);CONF.fr[k].push(nb(fr));CONF.ar[k].push(ar)});
 for(const v of[...SLIDES,...BUTTONS])v.fr=v.fr.map(nb);
 // Picks the steps of one game. seen = {question id: number of the game it was last answered in}: new ones first, then the oldest.
@@ -341,7 +455,7 @@ window.deal=(seen={})=>{
   const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},at=id=>seen[id]||0;
   const oldest=(ids,key)=>mix([...ids]).sort((a,b)=>at(key+a)-at(key+b))[0],range=n=>[...Array(n).keys()];
   const pool=(k,chat)=>range(ALL.length).filter(i=>ALL[i][0]===k&&!!ALL[i].chat===chat),left=(k,chat)=>pool(k,chat).filter(i=>!at('q'+i)).length;
-  const sets=[...new Set(QS.map(q=>q[0]))],take=(from,n,chat)=>mix([...from]).sort((a,b)=>left(b,chat)-left(a,chat)).slice(0,n);
+  const sets=[...new Set(ALL.map(q=>q[0]))],take=(from,n,chat)=>mix([...from]).sort((a,b)=>left(b,chat)-left(a,chat)).slice(0,n);
   const cs=take(sets,3,true),qs=take(sets.filter(k=>!cs.includes(k)),4,false);   // 7 different answer sets keep the traits even
   const step=chat=>k=>['q',oldest(pool(k,chat),'q'),mix([0,1,2,3])],b=mix(cs.map(step(true))),a=mix(qs.map(step(false)));
   return[b[0],a[0],a[1],['s',oldest(range(SLIDES.length),'s')],b[1],a[2],['b',oldest(range(BUTTONS.length),'b')],a[3],b[2],['i'],
