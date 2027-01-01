@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toxic trait test</title>
+<meta name="description" content="Answer a few texts, resist a button, confess. Find out your toxic trait in about two minutes.">
+<meta property="og:title" content="What's your toxic trait?"><meta property="og:description" content="Answer a few texts, resist a button, confess. The bottle will judge you."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://mytoxictrait.github.io/"><meta property="og:image" content="https://mytoxictrait.github.io/thumb.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lalezar&family=Rubik:wght@500;700&display=swap">
+<style>
+:root{--bg:#ff8cc0;--ink:#2a1230;--cream:#fff8ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:500 18px/1.5 Rubik,system-ui,sans-serif;transition:background .5s;overflow-wrap:anywhere}
+h1,h2{font-family:"Bagel Fat One",Lalezar,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+[lang=ar] h1,[lang=ar] h2{line-height:1.25}
+p{margin:0;max-width:56ch}
+button{font:700 18px/1.25 Rubik,system-ui,sans-serif;color:var(--ink);background:var(--cream);border:0;border-radius:18px;min-height:50px;padding:12px 22px;cursor:pointer}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.go,[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+main{min-height:100vh;min-height:100svh;max-width:1060px;margin:auto;padding:24px max(18px,4vw) 40px;display:grid;align-content:center;gap:24px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.copy{display:grid;gap:22px;justify-items:start}
+#home h1{font-size:clamp(50px,8.4vw,98px)}
+.langs button{min-height:44px;padding:8px 16px;font-size:16px}
+svg{display:block;width:100%;overflow:visible}
+.pot{width:min(100%,360px);margin:auto}
+.pot svg{max-height:64vh}
+#play{align-content:start;max-width:980px}
+#play .two{grid-template-columns:minmax(0,1fr) 250px;align-items:start}
+#play h2{font-size:clamp(30px,5vw,46px);min-height:2.1em}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:50px;font-weight:700}
+#opts{display:grid;gap:12px;margin-top:22px}
+#opts button{text-align:start;min-height:64px;padding:14px 20px}
+@media(hover:hover){#opts button:not(.go):hover{background:#fff;box-shadow:inset 0 0 0 4px var(--ink)}}
+#side{display:grid;gap:22px}
+#say{background:var(--cream);border-radius:20px;padding:14px 18px;font-weight:700;line-height:1.3;position:relative;min-height:76px;display:grid;align-items:center}
+#say::after{content:"";position:absolute;bottom:-12px;left:calc(50% - 12px);border:12px solid transparent;border-bottom:0;border-top-color:var(--cream)}
+#opts.chat{justify-items:end}#opts.chat button{border-radius:22px 22px 6px 22px;max-width:88%;min-height:54px}[dir=rtl] #opts.chat button{border-radius:22px 22px 22px 6px}#opts button.seen{background:none;box-shadow:inset 0 0 0 3px var(--ink)}
+#q.msg{font:700 clamp(20px,3vw,25px)/1.3 Rubik,system-ui,sans-serif;background:var(--ink);color:var(--cream);border-radius:22px 22px 22px 6px;padding:16px 20px;width:fit-content;max-width:88%;min-height:0!important}[dir=rtl] #q.msg{border-radius:22px 22px 6px 22px}
+#q:focus{outline:0}
+.time{font:400 clamp(52px,15vw,84px)/1.1 "Bagel Fat One",Lalezar,sans-serif}#opts input{width:100%;height:48px;accent-color:var(--ink);margin:0}#opts .go{text-align:center;justify-self:start}#zone{min-height:3em;font-weight:700}
+#opts #red{justify-self:center;width:190px;height:190px;border-radius:50%;background:#f0304a;color:#fff;text-align:center;font-size:22px;box-shadow:0 14px 0 var(--ink);margin:10px 0 22px}#opts #red:active{transform:translateY(12px);box-shadow:0 2px 0 var(--ink)}
+.bar{height:12px;border-radius:6px;background:#2a123030;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);animation:run linear forwards}@keyframes run{from{width:100%}to{width:0}}
+#opts .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}#opts .duo button{text-align:center;min-height:84px;font-size:21px}
+#evbox{background:var(--ink);color:var(--cream);border-radius:28px;padding:clamp(22px,4vw,36px)}#ev{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 36px}#ev b{display:block;font-size:20px;line-height:1.3;margin-top:4px}
+#end:not([hidden]) #endpot svg{animation:shake .9s}#end:not([hidden]) #name{animation:pop .5s .5s backwards}@keyframes shake{20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}@keyframes pop{from{transform:scale(.6);opacity:0}}
+.layer{transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+#end h1{font-size:clamp(46px,8vw,84px)}#para{font-size:clamp(19px,2.2vw,22px);line-height:1.5}
+#end h2,#board h2{font-size:25px;margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;background:var(--cream);border-radius:28px;padding:clamp(22px,4vw,36px)}
+.wide{grid-column:1/-1}#mix{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px}#mix li{display:flex;gap:10px;align-items:center}#mix i{flex:none;width:22px;height:22px;border-radius:50%}#mix b{margin-inline-start:auto;flex:none}
+#board{justify-items:center;text-align:center}#board .row{justify-content:center}#board h1{font-size:44px}
+#pic{width:min(100%,380px);border-radius:22px;-webkit-touch-callout:default}
+.small{font-size:16px}
+@media(max-width:720px){.two,#play .two{grid-template-columns:minmax(0,1fr)}.pot svg{max-height:38vh}#side{order:-1;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:20px}#side .pot{order:-1}#play .pot svg{max-height:118px}#say::after{bottom:auto;top:calc(50% - 12px);left:-12px;border:12px solid transparent;border-left:0;border-right-color:var(--cream)}[dir=rtl] #say::after{left:auto;right:-12px;border:12px solid transparent;border-right:0;border-left-color:var(--cream)}#play h2{min-height:0}#play{gap:8px;padding-top:12px}.facts{grid-template-columns:minmax(0,1fr)}#end .pot{order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}*:not(.bar i){animation:none!important}}
+</style></head><body>
+<main id="home"><div class="two"><div class="copy">
+  <div class="row langs" id="langs" role="group" aria-label="Language"><button data-lang="en" lang="en">English</button><button data-lang="fr" lang="fr">Français</button><button data-lang="ar" lang="ar">العربية</button></div>
+  <h1 data-t="h"></h1><p data-t="p"></p>
+  <div class="row"><button class="go" id="start" data-t="start"></button><button id="last" data-t="last" hidden></button></div>
+  <p class="small" data-t="fun"></p></div>
+  <div class="pot" id="homepot"></div></div></main>
+<main id="play" hidden><div class="top"><span id="count"></span><button id="undo" data-t="undo"></button></div>
+  <div class="two"><div><h2 id="q" tabindex="-1"></h2><div id="opts"></div></div><div id="side"><p id="say" aria-live="polite"></p><div class="pot" id="pot"></div></div></div></main>
+<main id="end" hidden><div class="two"><div class="copy"><p data-t="yours"></p><h1 id="name"></h1><p id="para"></p>
+  <div class="row"><button class="go" id="share" data-t="share"></button><button id="again" data-t="again"></button></div></div><div class="pot" id="endpot"></div></div>
+  <div id="evbox"><h2 data-t="ev"></h2><ol id="ev"></ol></div>
+  <div class="facts"><div><h2 data-t="best"></h2><p><b id="bestn"></b></p><p id="bestw"></p></div><div><h2 data-t="worst"></h2><p><b id="worstn"></b></p><p id="worstw"></p></div><div><h2 data-t="anti"></h2><p id="anti"></p></div><div><h2 data-t="good"></h2><p id="good"></p></div><div class="wide"><h2 data-t="mix"></h2><ul id="mix"></ul></div></div></main>
+<main id="board" hidden><h1 data-t="board"></h1><div class="row"><button id="story" data-t="story"></button><button id="post" data-t="post"></button></div>
+  <img id="pic" alt=""><p data-t="hint"></p><div class="row"><button class="go" id="send" hidden></button><button id="save" data-t="save"></button><button id="copy" data-t="copy"></button><button id="back" data-t="back"></button></div></main>
+<script src="data.js"></script>
+<script src="more.js"></script>
+<script src="questions.js"></script>
+<script>{
+const $=i=>document.getElementById(i),KEY='toxic-trait-1',SITE=location.origin+location.pathname,KEYS=Object.keys(COLOR),INK='#2a1230';
+const DISP='"Bagel Fat One",Lalezar,sans-serif',BODY='Rubik,system-ui,sans-serif';
+let S={lang:null,run:null,result:null,plays:0,seen:{}},T,lock=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L=()=>['en','fr','ar'].indexOf(S.lang)+1;
+const show=(id,bg)=>{for(const p of['home','play','end','board'])$(p).hidden=p!==id;document.body.style.background=bg;scrollTo(0,0)};
+
+// The bottle. Every answer is one layer; the face belongs to the winning trait.
+const eye=(x,r=13)=>`<circle cx="${x}" cy="262" r="${r}" fill="${INK}"/><circle cx="${x+4}" cy="257" r="${r/3}" fill="#fff"/>`,ln=(d,w=8)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const FACE={
+ g:`<g fill="#fff" stroke="${INK}" stroke-width="5"><circle cx="110" cy="262" r="20"/><circle cx="190" cy="262" r="20"/></g><circle cx="98" cy="262" r="9" fill="${INK}"/><circle cx="178" cy="262" r="9" fill="${INK}"/>`+ln('M138 308h24'),
+ o:ln('M110 262a5 5 0 1 1 7 6a13 13 0 1 1 8-14a20 20 0 1 1-20-12',6)+ln('M186 262a5 5 0 1 1 7 6a13 13 0 1 1 8-14a20 20 0 1 1-20-12',6)+ln('M122 314q9-12 18 0t18 0 18 0'),
+ m:`<path d="M78 244h144l-6 34q-4 12-22 12t-24-14l-8-16h-24l-8 16q-6 14-24 14t-22-12Z" fill="${INK}"/>`+ln('M94 254l12 18M180 254l12 18',5).replaceAll(INK,'#fff')+ln('M124 312q32 20 56-6'),
+ c:eye(112)+eye(188)+ln('M92 236l38 6M170 226q18-12 38 0')+ln('M124 312h52'),
+ p:ln('M94 266q16-22 32 0M174 266q16-22 32 0')+`<path d="M108 292h84q-4 44-42 44t-42-44Z" fill="${INK}"/><path d="M118 300h64v10h-64Z" fill="#fff"/><path d="M226 214q16 22 0 30t0-30Z" fill="#fff"/>`,
+ r:eye(112,11)+eye(188,11)+ln('M84 232l44 18M216 232l-44 18',10)+ln('M120 318q30-22 60 0'),
+ a:ln('M94 258h34')+`<circle cx="111" cy="265" r="8" fill="${INK}"/><circle cx="188" cy="262" r="27" fill="#ffffff88" stroke="${INK}" stroke-width="6"/><circle cx="188" cy="264" r="9" fill="${INK}"/>`+ln('M211 278q16 22 6 46',4)+ln('M122 312q34 12 54-10'),
+ l:ln('M92 262q18 14 36 0M172 262q18 14 36 0')+`<ellipse cx="150" cy="312" rx="17" ry="20" fill="${INK}"/>`+ln('M252 142h20l-20 22h20M272 100h16l-16 18h16',6)};
+let uid=0;
+function bottle(list,face,N=list.length||1){
+  const id='clip'+(++uid),h=262/N,P='M116 40V128C56 150 22 206 22 272C22 352 78 402 150 402S278 352 278 272C278 206 244 150 184 128V40Z';
+  let y=404;const lay=list.map((k,i)=>{y-=h;const w=i%2?7:-7;return`<path class="layer" d="M-10 ${y}q40 ${-w} 80 0t80 0 80 0 80 0V${y+h+9}H-10Z" fill="${COLOR[k]}"/>`}).reverse().join('');
+  return`<svg viewBox="0 0 300 420" role="img" aria-label="${T.mix}"><clipPath id="${id}"><path d="${P}"/></clipPath><path d="${P}" fill="#fff8ec"/><g clip-path="url(#${id})">${lay}<path d="M52 300q-14-70 34-116" fill="none" stroke="#ffffffb0" stroke-width="13" stroke-linecap="round"/></g><path d="${P}" fill="none" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/><rect x="100" y="34" width="100" height="24" rx="12" fill="${INK}"/><path d="M122 34l5-28q23-8 46 0l5 28Z" fill="#c98750" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>${face?FACE[face]:''}</svg>`;
+}
+const pour=el=>{const f=el.querySelector('.layer');if(f){f.style.transform='translateY(-120px)';f.getBoundingClientRect();f.style.transform=''}};
+
+function setLang(l){S.lang=l;T=UI[l];document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);$('langs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));save()}
+function home(){show('home','#ff8cc0');$('last').hidden=!S.result;$('homepot').innerHTML=bottle([...'rolcagpmrolp'],'r')}
+// which trait a slider position means, and how that position reads
+const zone=(v,x)=>x>=v.cut[2]?'g':x>=v.cut[1]?'l':x>=v.cut[0]?'o':'c';
+const clock=(v,x)=>{if(v.list)return v.list[S.lang][x];if(x>=v.cut[2])return T.never;const m=v.from+x;return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function start(){S.plays++;S.run={steps:deal(S.seen),ans:[]};save();draw()}
+let timers=[],presses=0;
+const stop=()=>{timers.forEach(clearTimeout);timers=[]},later=(f,ms)=>timers.push(setTimeout(f,ms));
+const poured=()=>S.run.ans.filter(a=>a.k).map(a=>a.k),bar=s=>`<div class="bar"><i style="animation-duration:${s}s"></i></div>`;
+function answer(k,o){if(lock)return;stop();const st=S.run.steps[S.run.ans.length];S.seen[st[0]==='f'?'f'+st[1]+(st[2]||0):st[0]+(st[1]??0)]=S.plays;S.run.ans.push({k,o});save();draw(true);lock=true;setTimeout(()=>lock=false,250)}   // short pause stops double taps
+function draw(fresh){
+  stop();const r=S.run,i=r.ans.length,st=r.steps[i];if(!st)return finish();
+  lock=false;presses=0;const got=poured(),last=r.ans[i-1],col=got.at(-1),box=$('opts'),q=$('q');show('play',col?COLOR[col]:'#ff8cc0');
+  $('count').textContent=T.count(i+1,r.steps.length);$('undo').style.visibility=i?'':'hidden';box.className='';q.className='';
+  const mood=last?last.k||(st[0]==='f'&&i&&r.steps[i-1][0]==='f'?'n':'hi'):'hi',lines=SAY[S.lang][mood];$('say').textContent=lines[i%lines.length];
+  if(st[0]==='q'){const Q=ALL[st[1]][L()],chat=!!ALL[st[1]].chat;q.textContent=Q[0];if(chat){q.className='msg';box.className='chat'}
+    box.innerHTML=st[2].map(o=>{const t=Q[o+1],no=t[0]==='*';return`<button data-o="${o}"${no?' class="seen"':''}>${esc(no?t.slice(1):t)}</button>`}).join('');
+    box.querySelectorAll('button').forEach(b=>b.onclick=()=>answer(ALL[st[1]][0][+b.dataset.o],+b.dataset.o))}
+  if(st[0]==='s'){const v=SLIDES[st[1]||0],w=v[S.lang];q.textContent=w[0];box.innerHTML=`<div class="time" id="time"></div><input type="range" id="when" min="0" max="${v.max}" step="${v.step}" value="${v.at}" aria-label="${esc(w[0])}"><p id="zone"></p><button class="go" id="lockin">${esc(T.lock)}</button>`;
+    const x=()=>+$('when').value,up=()=>{$('time').textContent=clock(v,x());$('zone').textContent=w[1+'colg'.indexOf(zone(v,x()))];$('when').setAttribute('aria-valuetext',clock(v,x()))};$('when').oninput=up;up();$('lockin').onclick=()=>answer(zone(v,x()),x())}
+  if(st[0]==='b'){const w=BUTTONS[st[1]||0][S.lang];q.textContent=w[0];box.innerHTML=`<p>${esc(w[1])}</p><button id="red">${esc(w[2])}</button>${bar(7)}`;const t0=Date.now();let late=false;
+    later(()=>answer('p'),7000);$('red').onclick=()=>{if(lock)return;if(!presses++){late=Date.now()-t0>4500;stop();later(()=>answer(presses>2?'m':late?'r':'a'),1100)}}}
+  if(st[0]==='i'){q.textContent=T.iq;box.innerHTML=`<p>${esc(T.ip)}</p><button class="go" id="swear">${esc(T.ib)}</button>`;$('swear').onclick=()=>answer(null)}
+  if(st[0]==='f'){q.textContent=CONF[S.lang][st[1]][st[2]||0];box.innerHTML=`${bar(7)}<div class="duo"><button id="yes">${esc(T.yes)}</button><button id="no">${esc(T.no)}</button></div><p>${esc(T.silent)}</p>`;
+    $('yes').onclick=()=>answer(st[1],1);$('no').onclick=()=>answer(null,0);later(()=>answer(st[1],1),7000)}
+  $('pot').innerHTML=bottle(got,col||'g',r.steps.length-1);if(fresh){if(last.k)pour($('pot'));q.focus({preventScroll:true})}
+}
+function finish(){
+  const r=S.run,c={},got=poured();got.forEach(k=>c[k]=(c[k]||0)+1);
+  const rank=Object.keys(c).sort((a,b)=>c[b]-c[a]||got.indexOf(a)-got.indexOf(b)),top=rank[0];
+  S.result={top,mix:rank.map(k=>[k,c[k]]),ev:r.ans.flatMap((a,i)=>a.k===top?[[r.steps[i][0],r.steps[i][1]??null,a.o,a.k&&r.steps[i][0]==='f'?r.steps[i][2]||0:0]]:[])};S.run=null;save();end();
+}
+// an answer given earlier, as [question, answer] in the current language
+const proof=([t,x,o,n])=>{const l=S.lang;return t==='q'?[ALL[x][L()][0],ALL[x][L()][o+1].replace('*','')]:t==='s'?[SLIDES[x||0][l][0],clock(SLIDES[x||0],o)]:t==='b'?[BUTTONS[x||0][l][0],BUTTONS[x||0][l][3+'pamr'.indexOf(S.result.top)]]:[T.yes,CONF[l][x][n||0]]};
+const para=()=>{const{top,mix}=S.result,t=TRAITS[S.lang][top];return t[1]+' '+t[2]+(mix[1]?' '+TWIST[S.lang][mix[1][0]]:'')};
+const layers=()=>S.result.mix.flatMap(([k,n])=>Array(n).fill(k)),pct=n=>Math.round(n/S.result.mix.reduce((a,m)=>a+m[1],0)*100)+'%';
+function end(){
+  const k=S.result.top,t=TRAITS[S.lang][k];show('end',COLOR[k]);$('name').textContent=t[0];$('para').textContent=para();const ev=S.result.ev||[];$('evbox').hidden=!ev.length;$('ev').innerHTML=ev.slice(0,3).map(proof).map(([q,a])=>`<li>${esc(q)}<b>${esc(a)}</b></li>`).join('');['best','worst'].forEach((w,i)=>{$(w+'n').textContent=TRAITS[S.lang][PAIR[k][i]][0];$(w+'w').textContent=WHY[S.lang][k][i]});$('anti').textContent=t[3];$('good').textContent=t[4];
+  $('endpot').innerHTML=bottle(layers(),k);$('mix').innerHTML=S.result.mix.map(([k,n])=>`<li><i style="background:${COLOR[k]}"></i>${esc(TRAITS[S.lang][k][0])}<b>${pct(n)}</b></li>`).join('');
+}
+const cap=()=>T.cap(TRAITS[S.lang][S.result.top][0],TRAITS[S.lang][PAIR[S.result.top][1]][0]);
+let blob=null,turn=0;
+async function board(size){
+  const me=++turn,big=size==='story',k=S.result.top,t=TRAITS[S.lang][k],W=1080,H=big?1920:1350;
+  show('board',COLOR[k]);$('story').setAttribute('aria-pressed',big);$('post').setAttribute('aria-pressed',!big);$('copy').textContent=T.copy;$('send').textContent=SEND[S.lang];blob=null;
+  try{await Promise.all([document.fonts.load('80px "Bagel Fat One"'),document.fonts.load('80px Lalezar','سم'),document.fonts.load('700 40px Rubik','aس')])}catch{}
+  const c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;x.fillStyle=COLOR[k];x.fillRect(0,0,W,H);x.textAlign='center';x.direction=S.lang==='ar'?'rtl':'ltr';
+  const wrap=(s,px,f,w,max)=>{let lines;for(;;px-=3){x.font=f===DISP?`${px}px ${f}`:`700 ${px}px ${f}`;lines=[''];for(const word of s.split(' ')){const a=(lines.at(-1)+' '+word).trim();if(x.measureText(a).width>w&&lines.at(-1))lines.push(word);else lines[lines.length-1]=a}if((lines.length<=max&&lines.every(l=>x.measureText(l).width<=w))||px<24)return{lines,px}}};
+  const put=(s,px,f,y,w,max,col=INK)=>{const r=wrap(s,px,f,w,max),lh=f===DISP?1.08:1.32;x.fillStyle=col;r.lines.forEach((l,i)=>x.fillText(l,W/2,y+r.px*.82+i*r.px*lh));return y+r.lines.length*r.px*lh};
+  let y=big?120:60;y=put(T.mine,big?46:38,BODY,y,940,1)+(big?18:8);y=put(t[0],big?150:112,DISP,y,960,2)+(big?34:18)+(S.lang==='ar'?(big?44:36):0);y=put(para(),big?40:31,BODY,y,big?920:960,big?6:5)+(big?44:20);
+  // dark footer with the mix and the dare
+  const fh=big?430:300,fy=H-fh;x.fillStyle=INK;x.fillRect(0,fy,W,fh);
+  const im=new Image,bh=fy-y-(big?60:24),bw=bh*300/420;const tmp=document.createElement('div');tmp.innerHTML=bottle(layers(),k);const sv=tmp.firstChild;sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('width',bw);sv.setAttribute('height',bh);
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(sv));await im.decode();x.drawImage(im,(W-bw)/2,y,bw,bh);
+  [...PAIR[k]].forEach((m,i)=>{const j=S.lang==='ar'?1-i:i,X=W/2+(j-.5)*500,Y=fy+(big?78:58);x.fillStyle='#fff8ec';x.font=`700 ${big?32:27}px ${BODY}`;x.fillText(i?T.worst:T.best,X,Y);
+    const r=wrap(TRAITS[S.lang][m][0],big?52:42,DISP,460,2);x.font=`${r.px}px ${DISP}`;x.fillStyle=COLOR[m];r.lines.forEach((l,q)=>x.fillText(l,X,Y+(big?64:50)+q*r.px*1.05))});
+  put(T.dare,big?112:78,DISP,fy+(big?262:180),980,1,COLOR[k]);
+  const b=await new Promise(r=>c.toBlob(r,'image/png'));if(me!==turn)return;blob=b;$('pic').src=c.toDataURL('image/png');$('pic').alt=cap()+' '+para();
+}
+$('langs').onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.lang);home()}};
+$('start').onclick=$('again').onclick=start;$('last').onclick=$('back').onclick=end;$('share').onclick=$('story').onclick=()=>board('story');$('post').onclick=()=>board('post');
+$('undo').onclick=()=>{if(!lock&&S.run.ans.length){S.run.ans.pop();save();draw()}};
+addEventListener('keydown',e=>{if(!$('play').hidden&&/^[1-4]$/.test(e.key)&&!e.repeat)$('opts').querySelectorAll('button[data-o]')[e.key-1]?.click()});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(`${cap()} ${SITE}`.trim());$('copy').textContent=T.copied}catch{$('copy').textContent=T.blocked}};
+const SEND={en:'Share',fr:'Partager',ar:'مشاركة'},file=()=>new File([blob],'toxic-trait.png',{type:'image/png'});
+$('save').onclick=()=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='toxic-trait.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+$('send').hidden=!navigator.share;$('send').onclick=async()=>{if(!blob)return;const text=cap()+' '+SITE,f=file();try{await navigator.share(navigator.canShare?.({files:[f]})?{files:[f],text}:{text})}catch{}};
+function boot(d){let o=d?.lang?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&typeof o==='object'){S={...S,...o};if(!S.run?.steps)S.run=null}   // runs from the first version had another shape
+  const n=(navigator.language||'en').slice(0,2);setLang(UI[S.lang]?S.lang:UI[n]?n:'en');S.run?draw():home()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
